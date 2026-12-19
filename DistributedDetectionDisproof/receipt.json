@@ -1,0 +1,675 @@
+{
+  "status": "PASS",
+  "verify_file": "DistributedDetectionDisproof/Verify.lean",
+  "print_axioms_statements": 2,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "Arxiv1903_05819.constraintVal",
+      "details": [
+        "iInf"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "Arxiv1903_05819.fVI",
+      "details": [
+        "iInf"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 62,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.kl",
+      "snippet": "ENNReal.ofReal (∑ z, Q z * Real.log (Q z / R z))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 62,
+      "kind": "junk_value_api",
+      "declaration": "Arxiv1903_05819.kl",
+      "api": "Real.log",
+      "snippet": "ENNReal.ofReal (∑ z, Q z * Real.log (Q z / R z))",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 2,
+    "exact_lean_claims": 2,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 2,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "DistributedDetectionDisproof",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "DistributedDetectionDisproof/Sanity.lean",
+  "source_files": 5,
+  "sources_sha256": "33bb24fa8074d049483214dd11e8ed2d7446b755222337118741fe3cc2700a50",
+  "per_file_sha256": {
+    "DistributedDetectionDisproof.lean": "869e6f9faa5c78895f4b2ad56b2be97867c5cc00353e3eb90ce3553828497673",
+    "DistributedDetectionDisproof/Defs.lean": "6995412eadbf480cdc7d7d518fc7ab77825767d609c313bd4e7e8ad1a2b36127",
+    "DistributedDetectionDisproof/Disproof.lean": "b4d6fd0f1e0e676e2c7514bcb7d72f542bceeb709236e966ed56be3d5e1ac44d",
+    "DistributedDetectionDisproof/Sanity.lean": "689dc0f95774d9a24f7b26862e1adfdf0fbf5cf8867f02b6b85b0f0f69518d22",
+    "DistributedDetectionDisproof/Verify.lean": "7858df101c63e21f66a79c770e6689401b65eed200589920eed7b009ed612ca4"
+  },
+  "inputs_sha256": {
+    "DistributedDetectionDisproof/Verify.lean": "7858df101c63e21f66a79c770e6689401b65eed200589920eed7b009ed612ca4",
+    "DistributedDetectionDisproof.lean": "869e6f9faa5c78895f4b2ad56b2be97867c5cc00353e3eb90ce3553828497673",
+    "DistributedDetectionDisproof/Defs.lean": "6995412eadbf480cdc7d7d518fc7ab77825767d609c313bd4e7e8ad1a2b36127",
+    "DistributedDetectionDisproof/Disproof.lean": "b4d6fd0f1e0e676e2c7514bcb7d72f542bceeb709236e966ed56be3d5e1ac44d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "79d6c8d7506bc345f6343ec5af6b77e4981144126f85886f109a60cc03c407e3"
+  },
+  "per_file_code_signatures": {
+    "DistributedDetectionDisproof.lean": {
+      "code_sha256": "3c57205785fb676c812b4b9323fc38db3ddd1cd4ae44df4be6d5cd2be2789203",
+      "code_lines": 3,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DistributedDetectionDisproof/Defs.lean": {
+      "code_sha256": "b99a657259e27fa816d6ca25547a7f75ff555fed55e8c68d973372129daddc10",
+      "code_lines": 38,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DistributedDetectionDisproof/Disproof.lean": {
+      "code_sha256": "6c7dd57b3284c1b647836a0f82be37c9b45fea865b99488ab9bb6b5e3ff1faf3",
+      "code_lines": 509,
+      "doc_slots": [
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          494,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DistributedDetectionDisproof/Sanity.lean": {
+      "code_sha256": "b2fccc6aab02e8a510b8d96e62e36de8d4dcbc1597348e54945be7ada6ec576a",
+      "code_lines": 223,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DistributedDetectionDisproof/Verify.lean": {
+      "code_sha256": "65c23a5096770643bf2e0dd44926cf8555126c6b897dfa66df7946370e05e4c7",
+      "code_lines": 5,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "79d6c8d7506bc345f6343ec5af6b77e4981144126f85886f109a60cc03c407e3",
+    "lakefile.toml": "b3ea70e6b37fb80a0f2c92940733242db147c72e205b5f4913e4229bf0494e57"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "Arxiv1903_05819.sanity_isDeterministic_neg",
+      "Arxiv1903_05819.sanity_fVI_neg",
+      "Arxiv1903_05819.sanity_probSimplex_pos",
+      "Arxiv1903_05819.sanity_probSimplex_neg",
+      "Arxiv1903_05819.sanity_isDeterministic_pos",
+      "Arxiv1903_05819.sanity_weightedDiv_neg",
+      "Arxiv1903_05819.sanity_inVI_pos",
+      "Arxiv1903_05819.sanity_constraintVal_pos",
+      "Arxiv1903_05819.sanity_inVI_neg",
+      "Arxiv1903_05819.sanity_constraintVal_neg",
+      "Arxiv1903_05819.sanity_isChannel_neg",
+      "Arxiv1903_05819.sanity_kl_neg",
+      "Arxiv1903_05819.sanity_fVI_pos",
+      "Arxiv1903_05819.sanity_kl_pos",
+      "Arxiv1903_05819.sanity_outDist_neg",
+      "Arxiv1903_05819.sanity_isChannel_pos",
+      "Arxiv1903_05819.sanity_outDist_pos",
+      "Arxiv1903_05819.sanity_weightedDiv_pos"
+    ],
+    "nonvacuous_witnesses": 0,
+    "positive_tests": 9,
+    "negative_tests": 9,
+    "errors": []
+  },
+  "declarations_verified": 2,
+  "axioms_stdout_sha256": "b0ea6e24209eacf96a62d1e8ee53013932e613a26c2615d02e264a6377792867",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "Arxiv1903_05819.not_conjecture_5_strictly_positive": "Not   (∀ (K M L : Nat),     instLTNat.lt 0 K →       ∀ (W : Fin K → Fin M → Fin L → Real),         (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) →           (∀ (k : Fin K) (x : Fin M) (z : Fin L), Real.instLT.lt 0 (W k x z)) →             ∀ (V : Fin M → Fin L → Real),               Arxiv1903_05819.InVI V →                 ∀ (P1 P2 : Fin M → Real),                   Set.instMembership.mem (Arxiv1903_05819.probSimplex M) P1 →                     Set.instMembership.mem (Arxiv1903_05819.probSimplex M) P2 →                       (∀ (x : Fin M), Real.instLT.lt 0 (P1 x)) →                         (∀ (x : Fin M), Real.instLT.lt 0 (P2 x)) →                           ∀ (α lam : Real),                             Real.instLT.lt 0 α →                               Real.instLT.lt 0 lam →                                 Exists fun a =>                                   Exists fun b =>                                     And (Set.instMembership.mem (Arxiv1903_05819.probSimplex K) a)                                       (And (Set.instMembership.mem (Arxiv1903_05819.probSimplex K) b)                                         (And (Arxiv1903_05819.IsDeterministic a)                                           (And (Arxiv1903_05819.IsDeterministic b)                                             (∀ (a' b' : Fin K → Real),                                               Set.instMembership.mem (Arxiv1903_05819.probSimplex K) a' →                                                 Set.instMembership.mem (Arxiv1903_05819.probSimplex K) b' →                                                   ENNReal.instLE.le (Arxiv1903_05819.fVI α lam P1 P2 W a' b')                                                     (Arxiv1903_05819.fVI α lam P1 P2 W a b))))))",
+      "Arxiv1903_05819.not_conjecture_5": "Not   (∀ (K M L : Nat),     instLTNat.lt 0 K →       ∀ (W : Fin K → Fin M → Fin L → Real),         (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) →           ∀ (V : Fin M → Fin L → Real),             Arxiv1903_05819.InVI V →               ∀ (P1 P2 : Fin M → Real),                 Set.instMembership.mem (Arxiv1903_05819.probSimplex M) P1 →                   Set.instMembership.mem (Arxiv1903_05819.probSimplex M) P2 →                     ∀ (α lam : Real),                       Real.instLE.le 0 α →                         Real.instLE.le 0 lam →                           Exists fun a =>                             Exists fun b =>                               And (Set.instMembership.mem (Arxiv1903_05819.probSimplex K) a)                                 (And (Set.instMembership.mem (Arxiv1903_05819.probSimplex K) b)                                   (And (Arxiv1903_05819.IsDeterministic a)                                     (And (Arxiv1903_05819.IsDeterministic b)                                       (∀ (a' b' : Fin K → Real),                                         Set.instMembership.mem (Arxiv1903_05819.probSimplex K) a' →                                           Set.instMembership.mem (Arxiv1903_05819.probSimplex K) b' →                                             ENNReal.instLE.le (Arxiv1903_05819.fVI α lam P1 P2 W a' b')                                               (Arxiv1903_05819.fVI α lam P1 P2 W a b))))))"
+    },
+    "verify_axiom_queries_count": 2,
+    "trusted_definition_surface": [
+      "Arxiv1903_05819.InVI (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.IsChannel (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.IsDeterministic (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.constraintVal (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.fVI (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.kl (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.outDist (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.probSimplex (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.weightedDiv (DistributedDetectionDisproof.Defs)"
+    ],
+    "custom_definition_count": 9,
+    "spec_comparator_checked": 11,
+    "spec_comparator_theorems_checked": 2,
+    "spec_comparator_definitions_checked": 9,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "Arxiv1903_05819.not_conjecture_5_strictly_positive": "¬∀ (K M L : ℕ), 0 < K → ∀ (W : Fin K → Fin M → Fin L → ℝ), (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) → (∀ (k : Fin K) (x : Fin M) (z : Fin L), 0 < W k x z) → ∀ (V : Fin M → Fin L → ℝ), Arxiv1903_05819.InVI V → ∀ (P1 P2 : Fin M → ℝ), P1 ∈ Arxiv1903_05819.probSimplex M → P2 ∈ Arxiv1903_05819.probSimplex M → (∀ (x : Fin M), 0 < P1 x) → (∀ (x : Fin M), 0 < P2 x) → ∀ (α lam : ℝ), 0 < α → 0 < lam → ∃ (a : Fin K → ℝ) (b : Fin K → ℝ), a ∈ Arxiv1903_05819.probSimplex K ∧ b ∈ Arxiv1903_05819.probSimplex K ∧ Arxiv1903_05819.IsDeterministic a ∧ Arxiv1903_05819.IsDeterministic b ∧ ∀ (a' b' : Fin K → ℝ), a' ∈ Arxiv1903_05819.probSimplex K → b' ∈ Arxiv1903_05819.probSimplex K → Arxiv1903_05819.fVI α lam P1 P2 W a' b' ≤ Arxiv1903_05819.fVI α lam P1 P2 W a b",
+      "Arxiv1903_05819.not_conjecture_5": "¬∀ (K M L : ℕ), 0 < K → ∀ (W : Fin K → Fin M → Fin L → ℝ), (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) → ∀ (V : Fin M → Fin L → ℝ), Arxiv1903_05819.InVI V → ∀ (P1 P2 : Fin M → ℝ), P1 ∈ Arxiv1903_05819.probSimplex M → P2 ∈ Arxiv1903_05819.probSimplex M → ∀ (α lam : ℝ), 0 ≤ α → 0 ≤ lam → ∃ (a : Fin K → ℝ) (b : Fin K → ℝ), a ∈ Arxiv1903_05819.probSimplex K ∧ b ∈ Arxiv1903_05819.probSimplex K ∧ Arxiv1903_05819.IsDeterministic a ∧ Arxiv1903_05819.IsDeterministic b ∧ ∀ (a' b' : Fin K → ℝ), a' ∈ Arxiv1903_05819.probSimplex K → b' ∈ Arxiv1903_05819.probSimplex K → Arxiv1903_05819.fVI α lam P1 P2 W a' b' ≤ Arxiv1903_05819.fVI α lam P1 P2 W a b"
+    },
+    "statement_sha256": {
+      "Arxiv1903_05819.not_conjecture_5_strictly_positive": "ce8bfabb45b95b5b6d551a612c63f06f7b26c25063b5b423ef5f53b16fca6e86",
+      "Arxiv1903_05819.not_conjecture_5": "f3e7fa15b3b8bd4d09bd2c52969e33c14ea07321838178630b57dd9228e43d19"
+    },
+    "binders": {
+      "Arxiv1903_05819.not_conjecture_5_strictly_positive": 0,
+      "Arxiv1903_05819.not_conjecture_5": 0
+    },
+    "witness_coverage": {
+      "Arxiv1903_05819.not_conjecture_5_strictly_positive": "inapplicable",
+      "Arxiv1903_05819.not_conjecture_5": "inapplicable"
+    },
+    "nonvacuity": {
+      "Arxiv1903_05819.not_conjecture_5_strictly_positive": "True",
+      "Arxiv1903_05819.not_conjecture_5": "True"
+    },
+    "witnesses": {
+      "Arxiv1903_05819.not_conjecture_5": [],
+      "Arxiv1903_05819.not_conjecture_5_strictly_positive": []
+    },
+    "surface": [
+      "Arxiv1903_05819.fVI",
+      "Arxiv1903_05819.weightedDiv",
+      "Arxiv1903_05819.outDist",
+      "Arxiv1903_05819.kl",
+      "Arxiv1903_05819.constraintVal",
+      "Arxiv1903_05819.probSimplex",
+      "Arxiv1903_05819.IsDeterministic",
+      "Arxiv1903_05819.InVI",
+      "Arxiv1903_05819.IsChannel"
+    ],
+    "domain_model_surface": [
+      "Arxiv1903_05819.fVI",
+      "Arxiv1903_05819.weightedDiv",
+      "Arxiv1903_05819.outDist",
+      "Arxiv1903_05819.kl",
+      "Arxiv1903_05819.constraintVal",
+      "Arxiv1903_05819.probSimplex",
+      "Arxiv1903_05819.IsDeterministic",
+      "Arxiv1903_05819.InVI",
+      "Arxiv1903_05819.IsChannel"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "Arxiv1903_05819.constraintVal",
+        "details": [
+          "iInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "Arxiv1903_05819.fVI",
+        "details": [
+          "iInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.kl",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "Arxiv1903_05819.kl",
+        "details": [
+          "Real.log"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.IsDeterministic"
+        ],
+        "name": "Arxiv1903_05819.sanity_isDeterministic_neg",
+        "statement": "¬Arxiv1903_05819.IsDeterministic ![1 / 2, 1 / 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.fVI"
+        ],
+        "name": "Arxiv1903_05819.sanity_fVI_neg",
+        "statement": "Arxiv1903_05819.fVI 1 0 ![1, 0] ![0, 1] (fun (x : Fin 1) (x_1 z : Fin 2) => if x_1 = z then 1 else 0) ![1] ![1] ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.probSimplex"
+        ],
+        "name": "Arxiv1903_05819.sanity_probSimplex_pos",
+        "statement": "![1, 0] ∈ Arxiv1903_05819.probSimplex 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.probSimplex"
+        ],
+        "name": "Arxiv1903_05819.sanity_probSimplex_neg",
+        "statement": "![1, 1] ∉ Arxiv1903_05819.probSimplex 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.IsDeterministic"
+        ],
+        "name": "Arxiv1903_05819.sanity_isDeterministic_pos",
+        "statement": "Arxiv1903_05819.IsDeterministic ![1, 0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.weightedDiv"
+        ],
+        "name": "Arxiv1903_05819.sanity_weightedDiv_neg",
+        "statement": "Arxiv1903_05819.weightedDiv 1 ![1] ![1] (fun (x : Fin 1) (x_1 z : Fin 2) => if x_1 = z then 1 else 0) (fun (x : Fin (Nat.succ 0)) => ![1, 0]) (fun (x : Fin (Nat.succ 0)) => ![1, 0]) ![0, 1] ![0, 1] ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.InVI"
+        ],
+        "name": "Arxiv1903_05819.sanity_inVI_pos",
+        "statement": "Arxiv1903_05819.InVI fun (x z : Fin 2) => if x = z then 1 else 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.constraintVal"
+        ],
+        "name": "Arxiv1903_05819.sanity_constraintVal_pos",
+        "statement": "(Arxiv1903_05819.constraintVal 1 ![1] ![1] (fun (x x_1 z : Fin 1) => if x_1 = z then 1 else 0) (fun (x : Fin (Nat.succ 0)) => ![1]) fun (x : Fin (Nat.succ 0)) => ![1]) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.InVI"
+        ],
+        "name": "Arxiv1903_05819.sanity_inVI_neg",
+        "statement": "¬Arxiv1903_05819.InVI fun (x x_1 : Fin 2) => 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.constraintVal"
+        ],
+        "name": "Arxiv1903_05819.sanity_constraintVal_neg",
+        "statement": "(Arxiv1903_05819.constraintVal 1 ![1] ![1] (fun (x x_1 : Fin 1) => ![1, 0]) (fun (x : Fin (Nat.succ 0)) => ![0, 1]) fun (x : Fin (Nat.succ 0)) => ![0, 1]) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.IsChannel"
+        ],
+        "name": "Arxiv1903_05819.sanity_isChannel_neg",
+        "statement": "¬Arxiv1903_05819.IsChannel fun (x x_1 : Fin 2) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.kl"
+        ],
+        "name": "Arxiv1903_05819.sanity_kl_neg",
+        "statement": "Arxiv1903_05819.kl ![1, 0] ![0, 1] ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.fVI"
+        ],
+        "name": "Arxiv1903_05819.sanity_fVI_pos",
+        "statement": "Arxiv1903_05819.fVI 1 0 ![1] ![1] (fun (x x_1 z : Fin 1) => if x_1 = z then 1 else 0) ![1] ![1] = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.kl"
+        ],
+        "name": "Arxiv1903_05819.sanity_kl_pos",
+        "statement": "Arxiv1903_05819.kl ![1, 0] ![1, 0] = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.outDist"
+        ],
+        "name": "Arxiv1903_05819.sanity_outDist_neg",
+        "statement": "Arxiv1903_05819.outDist ![1, 0] (fun (x z : Fin 2) => if x = z then 1 else 0) 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.IsChannel"
+        ],
+        "name": "Arxiv1903_05819.sanity_isChannel_pos",
+        "statement": "Arxiv1903_05819.IsChannel fun (x z : Fin 2) => if x = z then 1 else 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.outDist"
+        ],
+        "name": "Arxiv1903_05819.sanity_outDist_pos",
+        "statement": "Arxiv1903_05819.outDist ![1, 0] (fun (x z : Fin 2) => if x = z then 1 else 0) 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.weightedDiv"
+        ],
+        "name": "Arxiv1903_05819.sanity_weightedDiv_pos",
+        "statement": "Arxiv1903_05819.weightedDiv 1 ![1] ![1] (fun (x x_1 z : Fin 1) => if x_1 = z then 1 else 0) (fun (x : Fin (Nat.succ 0)) => ![1]) (fun (x : Fin (Nat.succ 0)) => ![1]) ![1] ![1] = 0"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "Arxiv1903_05819.sanity_constraintVal_pos",
+        "Arxiv1903_05819.sanity_fVI_pos",
+        "Arxiv1903_05819.sanity_inVI_pos",
+        "Arxiv1903_05819.sanity_isChannel_pos",
+        "Arxiv1903_05819.sanity_isDeterministic_pos",
+        "Arxiv1903_05819.sanity_kl_pos",
+        "Arxiv1903_05819.sanity_outDist_pos",
+        "Arxiv1903_05819.sanity_probSimplex_pos",
+        "Arxiv1903_05819.sanity_weightedDiv_pos"
+      ],
+      "negative": [
+        "Arxiv1903_05819.sanity_constraintVal_neg",
+        "Arxiv1903_05819.sanity_fVI_neg",
+        "Arxiv1903_05819.sanity_inVI_neg",
+        "Arxiv1903_05819.sanity_isChannel_neg",
+        "Arxiv1903_05819.sanity_isDeterministic_neg",
+        "Arxiv1903_05819.sanity_kl_neg",
+        "Arxiv1903_05819.sanity_outDist_neg",
+        "Arxiv1903_05819.sanity_probSimplex_neg",
+        "Arxiv1903_05819.sanity_weightedDiv_neg"
+      ]
+    }
+  }
+}

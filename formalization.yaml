@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Strictly Positive Counterexample to Conjecture 5 on Distributed Detection with Empirically Observed Statistics"
+  description: "Pure-kernel Lean 4.35 + Mathlib formalization refuting Conjecture 5 of Haiyun He, Lin Zhou, and Vincent Y. F. Tan (arXiv:1903.05819v3) for general stochastic local channels. Both compared theorems are proved (zero sorry in the proved solution and library, zero native_decide, standard axioms only). For binary distributed detection with K local channels, training-to-test ratio alpha > 0, type-I exponent threshold lambda > 0, and a second training sequence pre-processed by a channel V in V_I, Conjecture 5 asserted that the test/training proportions (a, b) maximizing the type-II exponent f_alpha(a, b, lambda) (Eqn. (25)) are always deterministic. At K = 2, M = L = 3, V = I_3, alpha = 1, lambda = 1/64, and epsilon = exp(-260), a strictly positive instance has f_alpha <= 2 at all four deterministic corners and f_alpha >= 8 at a = (1, 0), b = (1/2, 1/2). The case where every local channel is a deterministic 0/1 compressor is not settled by this witness. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.IT", "math.IT"]
+  msc2020: ["94A17", "62B10", "62F05"]
+
+sources:
+  - title: "A Strictly Positive Counterexample to Conjecture 5 on Distributed Detection with Empirically Observed Statistics"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection"
+    type: paper
+    location: "https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research finding. Both compared refutation theorems (2 of 2 claims, zero external Lean barriers) are proved unconditionally in pure-kernel Lean 4.35. No prior refutation was found in the searches logged; Haiyun He's 2022 NUS Ph.D. thesis was available only in a 24-page ProQuest preview and was not read in full. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Distributed Detection with Empirically Observed Statistics"
+    authors:
+      - "Haiyun He"
+      - "Lin Zhou"
+      - "Vincent Y. F. Tan"
+    id: "arxiv:1903.05819"
+    type: paper
+    location: "https://arxiv.org/abs/1903.05819"
+    relationship: background
+    note: "Open-access preprint arXiv:1903.05819v3 (10 Feb 2020), read in full; Eqn. (25) defines the optimal type-II error exponent f_alpha(a, b, lambda) under V in V_I, and Conjecture 5 (Sec. II-E1, p. 6; echoed in Sec. IV) is refuted here."
+  - title: "Distributed Detection with Empirically Observed Statistics (IEEE TIT 2020 version of record)"
+    authors:
+      - "Haiyun He"
+      - "Lin Zhou"
+      - "Vincent Y. F. Tan"
+    id: "doi:10.1109/tit.2020.2973093"
+    type: paper
+    location: "https://doi.org/10.1109/tit.2020.2973093"
+    relationship: background
+    note: "Published journal version in IEEE Trans. Inform. Theory 66(7) (2020), 4349-4367 (Zbl 1446.94034); Conjecture 5 (p. 4354), Eqn. (25) (p. 4354), V_I, Eqns. (6)-(8), (15)-(16), and Sec. IV verified verbatim against arXiv:1903.05819v3 (proofs/appendices not compared line by line)."
+  - title: "Decentralized detection by a large number of sensors"
+    authors:
+      - "John N. Tsitsiklis"
+    id: "doi:10.1007/BF02551407"
+    type: paper
+    location: "https://doi.org/10.1007/BF02551407"
+    relationship: background
+    note: "Math. Control Signals Systems 1(2) (1988), 167-182 (Crossref metadata verified); known-distribution decentralized detection antecedent cited via arXiv:1903.05819v3."
+  - title: "Asymptotically optimal classification for multiple tests with empirically observed statistics"
+    authors:
+      - "M. Gutman"
+    id: "doi:10.1109/18.32134"
+    type: paper
+    location: "https://doi.org/10.1109/18.32134"
+    relationship: background
+    note: "IEEE Trans. Inform. Theory 35(2) (1989), 401-408 (Crossref metadata verified); empirical classification antecedent cited via arXiv:1903.05819v3."
+  - title: "Achievable Error Exponents for Almost Fixed-Length Binary Classification"
+    authors:
+      - "Lin Bai"
+      - "Jun Diao"
+      - "Lin Zhou"
+    id: "doi:10.1109/isit50566.2022.9834418"
+    type: paper
+    location: "https://doi.org/10.1109/isit50566.2022.9834418"
+    relationship: background
+    note: "IEEE ISIT 2022 forward-citing paper (6 pp., full text read); cites He, Zhou, and Tan (2020) without addressing Conjecture 5."
+  - title: "Achievable Error Exponents for Almost Fixed-Length M-ary Classification"
+    authors:
+      - "Jun Diao"
+      - "Lin Zhou"
+      - "Lin Bai"
+    id: "doi:10.1109/isit54713.2023.10206654"
+    type: paper
+    location: "https://doi.org/10.1109/isit54713.2023.10206654"
+    relationship: background
+    note: "IEEE ISIT 2023 forward-citing paper (6 pp., full text read); cites He, Zhou, and Tan (2020) without addressing Conjecture 5."
+  - title: "Sequential Classification with Empirically Observed Statistics"
+    authors:
+      - "Mahdi Haghifam"
+      - "Vincent Y. F. Tan"
+      - "Ashish Khisti"
+    id: "doi:10.1109/tit.2021.3059272"
+    type: paper
+    location: "https://doi.org/10.1109/tit.2021.3059272"
+    relationship: background
+    note: "IEEE Trans. Inform. Theory 67(5) (2021), 3095-3113 (arXiv:1912.01170v3 read in full); cites He, Zhou, and Tan (2020) without addressing Conjecture 5."
+  - title: "Optimal Change-Point Detection with Training Sequences in the Large and Moderate Deviations Regimes"
+    authors:
+      - "Haiyun He"
+      - "Qiaosheng Zhang"
+      - "Vincent Y. F. Tan"
+    id: "doi:10.1109/tit.2021.3092753"
+    type: paper
+    location: "https://doi.org/10.1109/tit.2021.3092753"
+    relationship: background
+    note: "IEEE Trans. Inform. Theory 67(10) (2021), 6758-6784 (arXiv:2003.06511v4 read in full); cites He, Zhou, and Tan (2020) without addressing Conjecture 5."
+  - title: "Second-Order Asymptotically Optimal Outlier Hypothesis Testing"
+    authors:
+      - "Lin Zhou"
+      - "Yun Wei"
+      - "Alfred O. Hero"
+    id: "doi:10.1109/tit.2022.3151719"
+    type: paper
+    location: "https://doi.org/10.1109/tit.2022.3151719"
+    relationship: background
+    note: "IEEE Trans. Inform. Theory 68(6) (2022), 3585-3607 (arXiv:2009.03505v4 read in full); cites He, Zhou, and Tan (2020) without addressing Conjecture 5."
+  - title: "Asymptotics for Outlier Hypothesis Testing"
+    authors:
+      - "Lin Zhou"
+      - "Yun Wei"
+      - "Alfred Hero"
+    id: "arxiv:2201.09200"
+    type: paper
+    location: "https://arxiv.org/abs/2201.09200"
+    relationship: background
+    note: "Forward-citing preprint (arXiv:2201.09200v3) reviewed during prior-work screening; cites He, Zhou, and Tan (2020) without addressing Conjecture 5."
+  - title: "Large and Small Deviations for Statistical Sequence Matching"
+    authors:
+      - "Lin Zhou"
+      - "Qianyun Wang"
+      - "Jingjing Wang"
+      - "Lin Bai"
+      - "Alfred O. Hero"
+    id: "arxiv:2407.02816"
+    type: paper
+    location: "https://arxiv.org/abs/2407.02816"
+    relationship: background
+    note: "Forward-citing preprint (arXiv:2407.02816v1) reviewed during prior-work screening; cites He, Zhou, and Tan (2020) without addressing Conjecture 5."
+  - title: "Large Deviations for Sequential Tests of Statistical Sequence Matching"
+    authors:
+      - "Lin Zhou"
+      - "Qianyun Wang"
+      - "Yun Wei"
+      - "Jingjing Wang"
+    id: "arxiv:2506.03976"
+    type: paper
+    location: "https://arxiv.org/abs/2506.03976"
+    relationship: background
+    note: "Forward-citing preprint (arXiv:2506.03976v1) reviewed during prior-work screening; cites He, Zhou, and Tan (2020) without addressing Conjecture 5."
+  - title: "Exponentially Consistent Low Complexity Tests for Statistical Sequence Matching"
+    authors:
+      - "Lin Zhou"
+    id: "arxiv:2608.10455"
+    type: paper
+    location: "https://arxiv.org/abs/2608.10455"
+    relationship: background
+    note: "Forward-citing preprint (arXiv:2608.10455v1) reviewed during prior-work screening; cites He, Zhou, and Tan (2020) without addressing Conjecture 5."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4.35 + Mathlib formalization refuting Conjecture 5 of He, Zhou, and Tan (arXiv:1903.05819v3) via an explicit strictly positive interior counterexample at K = 2, M = L = 3, V = I_3, alpha = 1, lambda = 1/64, epsilon = exp(-260), proving both compared theorems in comparator.json (zero external Lean barriers; DistributedDetectionDisproof/Verify.lean checks axioms on both public proved theorems; DistributedDetectionDisproof/Sanity.lean provides 18 affirmative and negative calibration tests covering all 9 specification definitions; Solution.lean and the proved library use zero sorry, zero native_decide, and standard axioms {propext, Classical.choice, Quot.sound} only, while Challenge.lean holds the 2 intentional Palomar Comparator sorry placeholders)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with Lean 4.35.0 kernel checking (lake build and DistributedDetectionDisproof/Verify.lean axiom checks on Solution.lean and the proved library, while Challenge.lean holds Palomar Comparator sorry placeholders; mechanical Palomar Comparator verification runs in the Palomar submission pipeline after submission); raw prompt and session transcripts are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "Statement-first pure-kernel Lean 4.35 + Mathlib formalization; raw prompt transcripts and session logs are not archived in this repository."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author handled problem selection, workflow operation, and release curation without manually authoring or refereeing the proofs; AI systems handled counterexample discovery, Lean 4 formalization, and automated statement-fidelity checking documented in DistributedDetectionDisproof/fidelity.json, while the Lean 4.35.0 kernel (via lake build and DistributedDetectionDisproof/Verify.lean) performed mechanical proof checking (with Palomar Comparator verification running after submission). Raw prompt and session transcripts are unrecorded in this archive. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the mathematical content of Eqn. (25) and Conjecture 5: Eqn. (25) defines the exponent f_alpha(a, b, lambda) matched verbatim by fVI, whereas Eqn. (26) defines the simplified test gamma_{V_I}. Whether Conjecture 5 fails when all channels W_k are restricted to deterministic 0/1 compressor matrices is not settled by this stochastic-channel witness. Both compared theorems are proved unconditionally in pure-kernel Lean 4.35 with zero external Lean barriers."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "An automated statement-fidelity assessment examines both compared formal theorem statements, all 9 project-local specification definitions in Challenge.lean, and the Sanity.lean tests (18 affirmative and negative calibration tests covering all 9 definitions), mapping and comparing the formal statements against arXiv:1903.05819v3 in DistributedDetectionDisproof/fidelity.json. Mechanically, the Lean 4.35.0 kernel (lake build and DistributedDetectionDisproof/Verify.lean covering both public proved theorems) verifies zero sorry in Solution.lean and the proved library, zero native_decide, and standard axioms only. Mechanical Palomar Comparator verification and automated editorial review run in the Palomar submission pipeline after submission. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "Arxiv1903_05819"
+  theorems:
+    - name: "not_conjecture_5_strictly_positive"
+      informal: "Existential refutation proving there exists a strictly positive interior counterexample to Conjecture 5 of He, Zhou, and Tan (arXiv:1903.05819v3) for general stochastic channels with V in V_I and alpha, lambda > 0 on which no deterministic pair maximizes fVI; proved internally in Disproof.lean via the explicit witness at K = 2, M = L = 3, V = I_3, alpha = 1, lambda = 1/64, epsilon = exp(-260) (where deterministic pairs satisfy fVI <= 2 and a' = (1, 0), b' = (1/2, 1/2) satisfies fVI >= 8)."
+    - name: "not_conjecture_5"
+      informal: "Immediate unrestricted corollary: exact negation of the universal existence statement of Conjecture 5 of He, Zhou, and Tan (arXiv:1903.05819v3) for arbitrary channels W_k and nonnegative alpha, lambda."

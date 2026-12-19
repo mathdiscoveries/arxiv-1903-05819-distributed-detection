@@ -1,0 +1,104 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.InVI",
+      "type": "{M L : ℕ} → (Fin M → Fin L → ℝ) → Prop",
+      "value": "fun {M L : ℕ} (V : Fin M → Fin L → ℝ) => Arxiv1903_05819.IsChannel V ∧ ∀ (z : Fin L), ∃ (x : Fin M), V x z = 1"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.IsChannel",
+      "type": "{M L : ℕ} → (Fin M → Fin L → ℝ) → Prop",
+      "value": "fun {M L : ℕ} (W : Fin M → Fin L → ℝ) => ∀ (x : Fin M), W x ∈ Arxiv1903_05819.probSimplex L"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.IsDeterministic",
+      "type": "{n : ℕ} → (Fin n → ℝ) → Prop",
+      "value": "fun {n : ℕ} (v : Fin n → ℝ) => ∃ (j : Fin n), v j = 1"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.constraintVal",
+      "type": "{K M L : ℕ} →\n  ℝ → (Fin K → ℝ) → (Fin K → ℝ) → (Fin K → Fin M → Fin L → ℝ) → (Fin K → Fin L → ℝ) → (Fin K → Fin L → ℝ) → ENNReal",
+      "value": "fun {K M L : ℕ} (α : ℝ) (a b : Fin K → ℝ) (W : Fin K → Fin M → Fin L → ℝ) (Q Qt : Fin K → Fin L → ℝ) =>\n  ⨅ Pt ∈ Arxiv1903_05819.probSimplex M, Arxiv1903_05819.weightedDiv α a b W Q Qt Pt Pt"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.fVI",
+      "type": "{K M L : ℕ} → ℝ → ℝ → (Fin M → ℝ) → (Fin M → ℝ) → (Fin K → Fin M → Fin L → ℝ) → (Fin K → ℝ) → (Fin K → ℝ) → ENNReal",
+      "value": "fun {K M L : ℕ} (α lam : ℝ) (P1 P2 : Fin M → ℝ) (W : Fin K → Fin M → Fin L → ℝ) (a b : Fin K → ℝ) =>\n  ⨅ (Q : Fin K → Fin L → ℝ),\n    ⨅ (Qt : Fin K → Fin L → ℝ),\n      ⨅ (_ : ∀ (k : Fin K), Q k ∈ Arxiv1903_05819.probSimplex L),\n        ⨅ (_ : ∀ (k : Fin K), Qt k ∈ Arxiv1903_05819.probSimplex L),\n          ⨅ (_ : Arxiv1903_05819.constraintVal α a b W Q Qt ≤ ENNReal.ofReal lam),\n            Arxiv1903_05819.weightedDiv α a b W Q Qt P2 P1"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.kl",
+      "type": "{L : ℕ} → (Fin L → ℝ) → (Fin L → ℝ) → ENNReal",
+      "value": "fun {L : ℕ} (Q R : Fin L → ℝ) =>\n  if ∀ (z : Fin L), R z = 0 → Q z = 0 then ENNReal.ofReal (∑ z : Fin L, Q z * Real.log (Q z / R z)) else ⊤"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.outDist",
+      "type": "{M L : ℕ} → (Fin M → ℝ) → (Fin M → Fin L → ℝ) → Fin L → ℝ",
+      "value": "fun {M L : ℕ} (P : Fin M → ℝ) (W : Fin M → Fin L → ℝ) (z : Fin L) => ∑ x : Fin M, P x * W x z"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.probSimplex",
+      "type": "(n : ℕ) → Set (Fin n → ℝ)",
+      "value": "fun (n : ℕ) => {p : Fin n → ℝ | (∀ (i : Fin n), 0 ≤ p i) ∧ ∑ i : Fin n, p i = 1}"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.weightedDiv",
+      "type": "{K M L : ℕ} →\n  ℝ →\n    (Fin K → ℝ) →\n      (Fin K → ℝ) →\n        (Fin K → Fin M → Fin L → ℝ) → (Fin K → Fin L → ℝ) → (Fin K → Fin L → ℝ) → (Fin M → ℝ) → (Fin M → ℝ) → ENNReal",
+      "value": "fun {K M L : ℕ} (α : ℝ) (a b : Fin K → ℝ) (W : Fin K → Fin M → Fin L → ℝ) (Q Qt : Fin K → Fin L → ℝ)\n    (P P' : Fin M → ℝ) =>\n  ∑ k : Fin K,\n    (ENNReal.ofReal (a k) * Arxiv1903_05819.kl (Q k) (Arxiv1903_05819.outDist P (W k)) +\n      ENNReal.ofReal (α * b k) * Arxiv1903_05819.kl (Qt k) (Arxiv1903_05819.outDist P' (W k)))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "Arxiv1903_05819.constraintVal",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv1903_05819.fVI",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv1903_05819.kl",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv1903_05819.kl",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "Arxiv1903_05819.not_conjecture_5",
+      "statement": "¬∀ (K M L : ℕ), 0 < K → ∀ (W : Fin K → Fin M → Fin L → ℝ), (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) → ∀ (V : Fin M → Fin L → ℝ), Arxiv1903_05819.InVI V → ∀ (P1 P2 : Fin M → ℝ), P1 ∈ Arxiv1903_05819.probSimplex M → P2 ∈ Arxiv1903_05819.probSimplex M → ∀ (α lam : ℝ), 0 ≤ α → 0 ≤ lam → ∃ (a : Fin K → ℝ) (b : Fin K → ℝ), a ∈ Arxiv1903_05819.probSimplex K ∧ b ∈ Arxiv1903_05819.probSimplex K ∧ Arxiv1903_05819.IsDeterministic a ∧ Arxiv1903_05819.IsDeterministic b ∧ ∀ (a' b' : Fin K → ℝ), a' ∈ Arxiv1903_05819.probSimplex K → b' ∈ Arxiv1903_05819.probSimplex K → Arxiv1903_05819.fVI α lam P1 P2 W a' b' ≤ Arxiv1903_05819.fVI α lam P1 P2 W a b",
+      "statement_sha256": "f3e7fa15b3b8bd4d09bd2c52969e33c14ea07321838178630b57dd9228e43d19"
+    },
+    {
+      "name": "Arxiv1903_05819.not_conjecture_5_strictly_positive",
+      "statement": "¬∀ (K M L : ℕ), 0 < K → ∀ (W : Fin K → Fin M → Fin L → ℝ), (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) → (∀ (k : Fin K) (x : Fin M) (z : Fin L), 0 < W k x z) → ∀ (V : Fin M → Fin L → ℝ), Arxiv1903_05819.InVI V → ∀ (P1 P2 : Fin M → ℝ), P1 ∈ Arxiv1903_05819.probSimplex M → P2 ∈ Arxiv1903_05819.probSimplex M → (∀ (x : Fin M), 0 < P1 x) → (∀ (x : Fin M), 0 < P2 x) → ∀ (α lam : ℝ), 0 < α → 0 < lam → ∃ (a : Fin K → ℝ) (b : Fin K → ℝ), a ∈ Arxiv1903_05819.probSimplex K ∧ b ∈ Arxiv1903_05819.probSimplex K ∧ Arxiv1903_05819.IsDeterministic a ∧ Arxiv1903_05819.IsDeterministic b ∧ ∀ (a' b' : Fin K → ℝ), a' ∈ Arxiv1903_05819.probSimplex K → b' ∈ Arxiv1903_05819.probSimplex K → Arxiv1903_05819.fVI α lam P1 P2 W a' b' ≤ Arxiv1903_05819.fVI α lam P1 P2 W a b",
+      "statement_sha256": "ce8bfabb45b95b5b6d551a612c63f06f7b26c25063b5b423ef5f53b16fca6e86"
+    }
+  ]
+}

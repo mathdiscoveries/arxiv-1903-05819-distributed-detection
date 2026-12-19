@@ -1,0 +1,76 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "A Strictly Positive Counterexample to Conjecture 5 on Distributed Detection with Empirically Observed Statistics",
+  "description": "Standalone Lean 4.35 + Mathlib formalization refuting Conjecture 5 of Haiyun He, Lin Zhou, and Vincent Y. F. Tan (arXiv:1903.05819v3; IEEE TIT 66(7), 2020, p. 4354) for general stochastic local channels. Both compared refutation theorems are proved unconditionally (zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 2 Palomar Comparator sorry placeholders, zero native_decide, zero external Lean barriers, standard axioms only): an existential strictly positive counterexample (proved in Disproof.lean via an explicit witness at K = 2, M = L = 3, V = I_3, alpha = 1, lambda = 1/64, and epsilon = exp(-260) giving fVI <= 2 at all four deterministic corners vs fVI >= 8 at a' = (1, 0), b' = (1/2, 1/2)) and its immediate unrestricted negation corollary. Whether Conjecture 5 holds when every channel is a deterministic 0/1 compressor is not settled here. No prior refutation was found in the searches logged; Haiyun He's 2022 NUS Ph.D. thesis was available only in a 24-page ProQuest preview and was not read in full. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "information theory",
+    "distributed detection",
+    "empirically observed statistics",
+    "hypothesis testing",
+    "error exponent",
+    "counterexample"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1903.05819",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1109/tit.2020.2973093",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/isit50566.2022.9834418",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/isit54713.2023.10206654",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/tit.2021.3059272",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/tit.2021.3092753",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/tit.2022.3151719",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF02551407",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/18.32134",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

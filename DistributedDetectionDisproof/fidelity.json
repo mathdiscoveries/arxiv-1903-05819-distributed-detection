@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "discipline": "info-coding",
+  "spec_module": "Challenge",
+  "target": "DistributedDetectionDisproof",
+  "sources_sha256": "33bb24fa8074d049483214dd11e8ed2d7446b755222337118741fe3cc2700a50",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "Strictly positive interior refutation of Conjecture 5 of He, Zhou, and Tan (`arXiv:1903.05819v3`): it is false that for all `K, M, L : ℕ` (`0 < K`), strictly positive stochastic channels `W : Fin K → Fin M → Fin L → ℝ`, `V ∈ 𝒱_I`, strictly positive `P_1, P_2 ∈ 𝒫([M])`, and `α > 0`, `λ > 0`, there always exists a deterministic pair `(a, b) ∈ 𝒫([K])²` maximizing `fVI α lam P_1 P_2 W` over all `(a', b') ∈ 𝒫([K])²`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.not_conjecture_5_strictly_positive",
+      "lean_statement_sha256": "ce8bfabb45b95b5b6d551a612c63f06f7b26c25063b5b423ef5f53b16fca6e86",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "Exact negation of Conjecture 5 (`arXiv:1903.05819v3`): it is false that for all `K, M, L : ℕ` (`0 < K`), stochastic channels `W : Fin K → Fin M → Fin L → ℝ`, `V ∈ 𝒱_I`, `P_1, P_2 ∈ 𝒫([M])`, and `0 ≤ α`, `0 ≤ λ`, there always exists a deterministic pair `(a, b) ∈ 𝒫([K])²` maximizing `fVI α lam P_1 P_2 W` over all `(a', b') ∈ 𝒫([K])²`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.not_conjecture_5",
+      "lean_statement_sha256": "f3e7fa15b3b8bd4d09bd2c52969e33c14ea07321838178630b57dd9228e43d19",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "Arxiv1903_05819.constraintVal",
+      "kind": "junk_value_api",
+      "justification": "The ENNReal iInf over an empty proof type is ⊤. This discards nonmembers of the simplex and would give ⊤ for M = 0. P₁ is an admissible common law in both claims. For fixed Q and Q̃, lower semicontinuity of extended KL on finite simplexes and compactness in S ensure the infimum equals the minimum."
+    },
+    {
+      "declaration": "Arxiv1903_05819.fVI",
+      "kind": "junk_value_api",
+      "justification": "The ENNReal iInf assigns ⊤ to failed membership or threshold tests and to an empty feasible set. Set Qₖ = Q̃ₖ = P₁Wₖ and S = P₁. Both families are normalized and the common cost is zero, feasible even at λ = 0. ENNReal.ofReal preserves λ ≥ 0. The feasible set projects a compact joint cost sublevel set, so the lower semicontinuous objective attains its infimum, possibly ⊤."
+    },
+    {
+      "declaration": "Arxiv1903_05819.kl",
+      "kind": "division_operator",
+      "justification": "For HDiv.hDiv at Real, q z ≠ 0 ∧ r z = 0 forces the support guard to fail and kl returns ⊤. In the sum every positive numerator has positive denominator on probability inputs. A zero numerator contributes zero even at 0/0 because Lean real division by zero gives zero and the multiplier is zero."
+    },
+    {
+      "declaration": "Arxiv1903_05819.kl",
+      "kind": "junk_value_api",
+      "justification": "Real.log is the natural logarithm on each positive ratio. Real.log 0 = 0 and 0 * log(0 / r) = 0 even for r = 0. Under the support guard, log t ≤ t − 1 at t = r/q yields q log(q/r) ≥ q − r for q > 0. Summing over q > 0 gives at least 1 − ∑_{q>0} r ≥ 0. ENNReal.ofReal on the whole sum therefore loses nothing."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "Arxiv1903_05819.probSimplex",
+      "discipline": "info-coding",
+      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (probSimplex).",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "Nonnegative real coordinates on Fin n sum to one. This implies each entry is at most one and excludes n = 0. Sanity.lean — (1,0) belongs. (1,1) has excess mass."
+    },
+    {
+      "decl": "Arxiv1903_05819.IsDeterministic",
+      "discipline": "info-coding",
+      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (IsDeterministic).",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "Some entry equals one. Both allocations separately have simplex membership, forcing all remaining entries to vanish. The indices may differ. Sanity.lean — (1,0) qualifies. (½,½) fails."
+    },
+    {
+      "decl": "Arxiv1903_05819.IsChannel",
+      "discipline": "info-coding",
+      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (IsChannel).",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "Every input row lies in the output simplex. Mixed rows are allowed, with no column normalization or dimension cap. Sanity.lean — Binary identity qualifies. The zero matrix fails."
+    },
+    {
+      "decl": "Arxiv1903_05819.InVI",
+      "discipline": "info-coding",
+      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (InVI).",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "A stochastic row with a unit entry is a point mass. Covering every output thus selects distinct rows forming a permuted identity. Extra rows are unrestricted beyond stochasticity. Sanity.lean — Identity covers both outputs. Uniform binary rows miss both unit entries."
+    },
+    {
+      "decl": "Arxiv1903_05819.outDist",
+      "discipline": "info-coding",
+      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (outDist).",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "The marginal at z sums P(x) W(x,z) over x. It is nonnegative and summing over z gives the input mass by row normalization. Sanity.lean — Identity sends (1,0) to mass one at 0. Mass at 1 differs from one."
+    },
+    {
+      "decl": "Arxiv1903_05819.kl",
+      "discipline": "info-coding",
+      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (kl).",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "The support guard and natural log implement extended relative entropy on probability vectors. Conversion follows the full real sum, preserving negative summands. Sanity.lean — Self-divergence of (1,0) is zero. Opposite point masses give ⊤, hence nonzero."
+    },
+    {
+      "decl": "Arxiv1903_05819.weightedDiv",
+      "discipline": "info-coding",
+      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (weightedDiv).",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "For each k the test term uses Qₖ against PWₖ with weight aₖ and training uses Q̃ₖ against P′Wₖ with weight αbₖ. Both weights are nonnegative. ENNReal gives 0 * ⊤ = 0 for an unused term. Sanity.lean — Singleton self-cost is zero. Positive weights on opposite masses through identity give ⊤."
+    },
+    {
+      "decl": "Arxiv1903_05819.constraintVal",
+      "discipline": "info-coding",
+      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (constraintVal).",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "A single law S ranges over the entire input simplex. Both reference arguments equal S for every k before taking the infimum. Sanity.lean — Singleton common cost is zero. A constant first-output channel cannot match the opposite mass, giving ⊤."
+    },
+    {
+      "decl": "Arxiv1903_05819.fVI",
+      "discipline": "info-coding",
+      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (fVI).",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "Both families range over all output laws by channel, subject to constraintVal ≤ λ. The objective uses P₂ for Q and P₁ for Q̃. InVI makes every output law realizable through V, so Eq. (25) needs no V argument. Sanity.lean — At λ = 0 the singleton case gives zero. At λ = 0 binary identity with opposite inputs gives ⊤ despite feasible pairs."
+    }
+  ]
+}

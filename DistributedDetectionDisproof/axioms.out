@@ -1,0 +1,2 @@
+'Arxiv1903_05819.not_conjecture_5_strictly_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv1903_05819.not_conjecture_5' depends on axioms: [propext, Classical.choice, Quot.sound]
