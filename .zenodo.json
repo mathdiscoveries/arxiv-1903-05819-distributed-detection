@@ -38,6 +38,16 @@
       "scheme": "doi"
     },
     {
+      "identifier": "10.1007/BF02551407",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/18.32134",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
       "identifier": "10.1109/isit50566.2022.9834418",
       "relation": "references",
       "scheme": "doi"
@@ -61,16 +71,6 @@
       "identifier": "10.1109/tit.2022.3151719",
       "relation": "references",
       "scheme": "doi"
-    },
-    {
-      "identifier": "https://doi.org/10.1007/BF02551407",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1109/18.32134",
-      "relation": "references",
-      "resource_type": "publication-article"
     }
   ]
 }
