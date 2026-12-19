@@ -7,7 +7,9 @@ Pure-kernel Lean `v4.35.0` + Mathlib `v4.35.0` formalization refuting Conjecture
 Both compared declarations listed in `comparator.json` are proved unconditionally in `Solution.lean` and `DistributedDetectionDisproof/Disproof.lean` with zero `sorry` in `Solution.lean` and the proved library, zero `native_decide`, zero external Lean barriers, and standard Lean axioms `{propext, Classical.choice, Quot.sound}` only (after submission, Palomar Comparator verifies `Solution.lean` against `Challenge.lean`, which intentionally holds `sorry` placeholders):
 
 1. `Arxiv1903_05819.not_conjecture_5_strictly_positive` — existential refutation proving there exists a strictly positive interior counterexample (`V ∈ 𝒱_I`, `α, λ > 0`, all entries of `P1, P2, W_k` strictly positive) on which no deterministic pair maximizes `fVI`; proved inside `Disproof.lean` via the explicit witness at `K = 2`, `M = L = 3`, `V = I_3`, `α = 1`, `λ = 1/64`, `ε = exp(-260)` where all four deterministic pairs satisfy `fVI ≤ 2` while `a' = (1, 0)`, `b' = (1/2, 1/2)` satisfies `fVI ≥ 8`.
-2. `Arxiv1903_05819.not_conjecture_5` — exact negation of the universal existence statement of Conjecture 5 for arbitrary channels `W_k` and nonnegative `α, λ` (derived directly from `not_conjecture_5_strictly_positive`).
+2. `Arxiv1903_05819.not_conjecture_5` — negation of the same existence statement on the larger domain of arbitrary channels `W_k` and `α, λ ≥ 0` (derived directly from `not_conjecture_5_strictly_positive`).
+
+Conjecture 5 says that the maximizing vectors are deterministic for all `α, λ ∈ ℝ_+`. Both theorems refute the claim that every instance has a deterministic maximizing pair `(a, b)`. The first takes `ℝ_+` as `α, λ > 0`, the second as `α, λ ≥ 0`.
 
 ## Package Layout
 

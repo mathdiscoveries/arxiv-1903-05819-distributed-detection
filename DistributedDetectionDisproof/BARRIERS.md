@@ -4,7 +4,7 @@
 
 Both compared theorems refuting Conjecture 5 of He, Zhou, and Tan (`arXiv:1903.05819v3`, Sec. II-E1, optimal type-II exponent Eqn. (25)) are formalized unconditionally in pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) with zero `sorry` outside `Challenge.lean`, zero `native_decide`, and standard axioms `{propext, Classical.choice, Quot.sound}` only:
 - `Arxiv1903_05819.not_conjecture_5_strictly_positive`: existential refutation showing a strictly positive interior counterexample exists (`V ∈ 𝒱_I`, `α, λ > 0`, all entries of `P1, P2, W_k` strictly positive; proved in `Disproof.lean` via an explicit witness at `K = 2`, `M = L = 3`, `V = I_3`, `α = 1`, `λ = 1/64`, `ε = exp(-260)`).
-- `Arxiv1903_05819.not_conjecture_5`: exact logical negation of the universal existence statement of Conjecture 5 for arbitrary channels `W_k` and nonnegative `α, λ`.
+- `Arxiv1903_05819.not_conjecture_5`: negation of the universal existence statement of Conjecture 5 (at least one deterministic pair is a maximizer) for arbitrary channels `W_k` and `α, λ ≥ 0`.
 
 ## Explicit Scope Notes
 
