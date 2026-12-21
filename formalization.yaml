@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "When Both Sequences Must Split in Distributed Detection"
-  description: "For the exponent in Eq. (25) of He, Zhou and Tan, two deterministic compressors on four inputs force every maximizing allocation to split both the test and the first training sequence. With training ratio 1, type-I threshold 1/100 and smallest source mass 0 < ε ≤ 1/1000, a maximum exists, all values are finite and the equal split exceeds 3379/2000. Every boundary allocation gives less than 7/5. The advantage grows without bound as ε tends to zero. A separate example refutes Conjecture 5 with strictly positive local channels. Lean 4.35 proves 4 of 4 main results and 7 supporting statements, covering 11 of 11 compared statements with standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection"
+  description: "For the exponent in Eq. (25) of He, Zhou and Tan, two deterministic compressors on four inputs force every maximizing allocation to split both the test and the first training sequence. With training ratio 1, type-I threshold 1/100 and smallest source mass 0 < ε ≤ 1/1000, a maximum exists, all values are finite and the equal split exceeds 3379/2000. Every boundary allocation gives less than 7/5. The advantage grows without bound as ε tends to zero. A separate example refutes Conjecture 5 with strictly positive local channels. Lean 4.35 proves 11 of 11 compared statements with standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research finding. Pure-kernel Lean 4.35 proves 4 of 4 main results and 7 supporting statements with zero external Lean barriers. No prior refutation was found in the searches logged; Haiyun He's 2022 NUS Ph.D. thesis was available only in a 24-page ProQuest preview and was not read in full. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research finding. Pure-kernel Lean 4.35 proves 11 of 11 compared statements with zero external Lean barriers. No prior refutation was found in the searches logged; Haiyun He's 2022 NUS Ph.D. thesis was available only in a 24-page ProQuest preview and was not read in full. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Distributed Detection with Empirically Observed Statistics"
     authors:
       - "Haiyun He"
@@ -155,7 +155,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4.35 and Mathlib. The 11 of 11 compared statements include 4 of 4 main results and 7 supporting statements. There are no external Lean barriers. Verify.lean checks 25 declarations and Sanity.lean supplies 28 positive and negative tests covering 14 definitions. Zero sorry in Solution.lean and the proved library, zero native_decide. Challenge.lean has 11 intentional comparator placeholders."
+  scope: "Lean 4.35 and Mathlib. Lean proves 11 of 11 compared statements. There are no external Lean barriers. Verify.lean checks 25 declarations and Sanity.lean supplies 28 positive and negative tests covering 14 definitions. Zero sorry in Solution.lean and the proved library, zero native_decide. Challenge.lean has 11 intentional comparator placeholders."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -181,7 +181,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Independent automated review compared 11 statements and 14 definitions with the mathematical model and checked the argument order and extended-real conventions. The kernel checks are recorded in DistributedDetectionDisproof/receipt.json. No human mathematician has yet refereed the proof."
+  notes: "An automated statement-fidelity review by the same AI-systems workflow that produced the formalization compared 11 statements and 14 definitions with the mathematical model and checked the argument order and extended-real conventions. The kernel checks are recorded in DistributedDetectionDisproof/receipt.json. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "Arxiv1903_05819"
