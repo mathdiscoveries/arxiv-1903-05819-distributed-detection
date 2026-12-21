@@ -3,7 +3,16 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Arxiv1903_05819.not_conjecture_5_strictly_positive",
-    "Arxiv1903_05819.not_conjecture_5"
+    "Arxiv1903_05819.not_conjecture_5",
+    "Arxiv1903_05819.compressor_data",
+    "Arxiv1903_05819.kl_event_tilt",
+    "Arxiv1903_05819.feasible_event_mass",
+    "Arxiv1903_05819.center_bounds",
+    "Arxiv1903_05819.boundary_bound",
+    "Arxiv1903_05819.split_finite",
+    "Arxiv1903_05819.fVI_attains",
+    "Arxiv1903_05819.both_split",
+    "Arxiv1903_05819.growing_gap"
   ],
   "permitted_axioms": [
     "propext",

@@ -1,9 +1,110 @@
 {
   "status": "PASS",
   "verify_file": "DistributedDetectionDisproof/Verify.lean",
-  "print_axioms_statements": 2,
+  "print_axioms_statements": 25,
   "kernel_bound": true,
   "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 167,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.both_split",
+      "snippet": "theorem both_split (e : ℝ) (he : 0 < e) (hle : e ≤ 1/1000) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 148,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.boundary_bound",
+      "snippet": "theorem boundary_bound (e : ℝ) (he : 0 < e) (hle : e ≤ 1/1000)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 151,
+      "kind": "junk_value_api",
+      "declaration": "Arxiv1903_05819.boundary_bound",
+      "api": "Real.log",
+      "snippet": "splitExponent e a b ≤ ENNReal.ofReal (2 * Real.log (1000/499)) ∧",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 143,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.center_bounds",
+      "snippet": "theorem center_bounds (e : ℝ) (he : 0 < e) (hle : e ≤ 1/1000) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 145,
+      "kind": "junk_value_api",
+      "declaration": "Arxiv1903_05819.center_bounds",
+      "api": "Real.log",
+      "snippet": "ENNReal.ofReal (159/400 * Real.log (1/e) - 2*(1-e)) ≤ splitExponent e halves halves",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 145,
+      "kind": "nat_truncating_sub",
+      "declaration": "Arxiv1903_05819.center_bounds",
+      "snippet": "ENNReal.ofReal (159/400 * Real.log (1/e) - 2*(1-e)) ≤ splitExponent e halves halves",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 125,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.compressor_data",
+      "snippet": "theorem compressor_data (e : ℝ) (he : 0 < e) (hle : e ≤ 1/1000) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
     {
       "file": "Challenge",
       "line": null,
@@ -32,7 +133,83 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 62,
+      "line": 164,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.fVI_attains",
+      "snippet": "fVI 1 (1/100) P1 P2 W c d ≤ fVI 1 (1/100) P1 P2 W a b",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 139,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.feasible_event_mass",
+      "snippet": "(hf : constraintVal 1 halves halves compressors Q Qt ≤ ENNReal.ofReal (1/100)) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 178,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.growing_gap",
+      "snippet": "∃ δ : ℝ, 0 < δ ∧ δ ≤ 1/1000 ∧ ∀ e : ℝ, 0 < e → e ≤ δ →",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 181,
+      "kind": "junk_value_api",
+      "declaration": "Arxiv1903_05819.growing_gap",
+      "api": ".toReal",
+      "snippet": "B < (splitExponent e halves halves).toReal - (splitExponent e a b).toReal",
+      "details": [
+        ".toReal",
+        "ENNReal.toReal"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 89,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.halves",
+      "snippet": "noncomputable def halves : Fin 2 → ℝ := fun _ => 1/2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 51,
       "kind": "division_operator",
       "declaration": "Arxiv1903_05819.kl",
       "snippet": "ENNReal.ofReal (∑ z, Q z * Real.log (Q z / R z))",
@@ -47,7 +224,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 62,
+      "line": 51,
       "kind": "junk_value_api",
       "declaration": "Arxiv1903_05819.kl",
       "api": "Real.log",
@@ -59,6 +236,99 @@
         "static",
         "kernel"
       ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 134,
+      "kind": "nat_truncating_sub",
+      "declaration": "Arxiv1903_05819.kl_event_tilt",
+      "snippet": "ENNReal.ofReal (t * (∑ z ∈ E, Q z) - (Real.exp t - 1) * (∑ z ∈ E, R z)) ≤ kl Q R",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 93,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.splitExponent",
+      "snippet": "fVI 1 (1/100) (trainLaw e) (testLaw e) compressors a b",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 155,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.split_finite",
+      "snippet": "theorem split_finite (e : ℝ) (he : 0 < e) (hle : e ≤ 1/1000) (a b : Fin 2 → ℝ) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 86,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.testLaw",
+      "snippet": "noncomputable def testLaw (e : ℝ) : Fin 4 → ℝ := ![1/2-e, e, 1/2-e, e]",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 86,
+      "kind": "nat_truncating_sub",
+      "declaration": "Arxiv1903_05819.testLaw",
+      "snippet": "noncomputable def testLaw (e : ℝ) : Fin 4 → ℝ := ![1/2-e, e, 1/2-e, e]",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 83,
+      "kind": "division_operator",
+      "declaration": "Arxiv1903_05819.trainLaw",
+      "snippet": "noncomputable def trainLaw (e : ℝ) : Fin 4 → ℝ := ![e, 1/2-e, e, 1/2-e]",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 83,
+      "kind": "nat_truncating_sub",
+      "declaration": "Arxiv1903_05819.trainLaw",
+      "snippet": "noncomputable def trainLaw (e : ℝ) : Fin 4 → ℝ := ![e, 1/2-e, e, 1/2-e]",
+      "details": [],
+      "sources": [
+        "static"
+      ]
     }
   ],
   "fidelity": {
@@ -67,11 +337,11 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 2,
-    "exact_lean_claims": 2,
+    "total_claims": 11,
+    "exact_lean_claims": 11,
     "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 2,
+      "exact": 11,
       "weaker": 0,
       "different": 0,
       "unformalized": 0
@@ -81,30 +351,42 @@
   "target": "DistributedDetectionDisproof",
   "spec_file": "Challenge.lean",
   "sanity_file": "DistributedDetectionDisproof/Sanity.lean",
-  "source_files": 5,
-  "sources_sha256": "33bb24fa8074d049483214dd11e8ed2d7446b755222337118741fe3cc2700a50",
+  "source_files": 11,
+  "sources_sha256": "c8ac3ca89a7341224de937483053aa0a5135607487e30f0178f8fbba3f02e73b",
   "per_file_sha256": {
-    "DistributedDetectionDisproof.lean": "869e6f9faa5c78895f4b2ad56b2be97867c5cc00353e3eb90ce3553828497673",
-    "DistributedDetectionDisproof/Defs.lean": "6995412eadbf480cdc7d7d518fc7ab77825767d609c313bd4e7e8ad1a2b36127",
-    "DistributedDetectionDisproof/Disproof.lean": "b4d6fd0f1e0e676e2c7514bcb7d72f542bceeb709236e966ed56be3d5e1ac44d",
-    "DistributedDetectionDisproof/Sanity.lean": "689dc0f95774d9a24f7b26862e1adfdf0fbf5cf8867f02b6b85b0f0f69518d22",
-    "DistributedDetectionDisproof/Verify.lean": "7858df101c63e21f66a79c770e6689401b65eed200589920eed7b009ed612ca4"
+    "DistributedDetectionDisproof.lean": "e8a793af7e9dc08cb90c35c89294a67fe09f17e426abbf9bdb1f1f2878aa5e0c",
+    "DistributedDetectionDisproof/Attainment.lean": "4a8b3484554808dd1423b037c99ddc0af3fa3612665efe9562af2ed7714e4127",
+    "DistributedDetectionDisproof/Blend.lean": "04f639e867660fa537e4cbf6e0e38c70a62660f1c8e80fe856d0653dc62e6385",
+    "DistributedDetectionDisproof/Boundary.lean": "b2ee20ef708797c55842d96d9cf7b32eb4b97c38ad986d3db598364502738768",
+    "DistributedDetectionDisproof/Center.lean": "bed4a7d2cd8ce5e586b42044a2b58c02702dcf52eb50160cb4467614060a947b",
+    "DistributedDetectionDisproof/Defs.lean": "c4ab57bc62673c93076f7f005186504be44bb8c6f0b29f09e7b483d7340ccff0",
+    "DistributedDetectionDisproof/Disproof.lean": "ae661a2885491f626b54ea355aef0a792b172572419ff6bf99fd818dddca58a8",
+    "DistributedDetectionDisproof/Sanity.lean": "36329c2c71ba1743abafeac93b3957d1b1c0956dbbead4ebab64d1de675660c8",
+    "DistributedDetectionDisproof/Splitting.lean": "41167d199a8d4ce9d22101432059ad16e061699fb57b857a9abf60c9d762a840",
+    "DistributedDetectionDisproof/Verify.lean": "ceb304063fd9a0e1e468a2c100c6b875763e37a888abc65ae54eca60afc33aec",
+    "DistributedDetectionDisproof/Witness.lean": "55719a3cafdb3ddc92289543d480ea81ba78e446366834b8aeda38c761979f2b"
   },
   "inputs_sha256": {
-    "DistributedDetectionDisproof/Verify.lean": "7858df101c63e21f66a79c770e6689401b65eed200589920eed7b009ed612ca4",
-    "DistributedDetectionDisproof.lean": "869e6f9faa5c78895f4b2ad56b2be97867c5cc00353e3eb90ce3553828497673",
-    "DistributedDetectionDisproof/Defs.lean": "6995412eadbf480cdc7d7d518fc7ab77825767d609c313bd4e7e8ad1a2b36127",
-    "DistributedDetectionDisproof/Disproof.lean": "b4d6fd0f1e0e676e2c7514bcb7d72f542bceeb709236e966ed56be3d5e1ac44d",
+    "DistributedDetectionDisproof/Verify.lean": "ceb304063fd9a0e1e468a2c100c6b875763e37a888abc65ae54eca60afc33aec",
+    "DistributedDetectionDisproof.lean": "e8a793af7e9dc08cb90c35c89294a67fe09f17e426abbf9bdb1f1f2878aa5e0c",
+    "DistributedDetectionDisproof/Attainment.lean": "4a8b3484554808dd1423b037c99ddc0af3fa3612665efe9562af2ed7714e4127",
+    "DistributedDetectionDisproof/Blend.lean": "04f639e867660fa537e4cbf6e0e38c70a62660f1c8e80fe856d0653dc62e6385",
+    "DistributedDetectionDisproof/Boundary.lean": "b2ee20ef708797c55842d96d9cf7b32eb4b97c38ad986d3db598364502738768",
+    "DistributedDetectionDisproof/Center.lean": "bed4a7d2cd8ce5e586b42044a2b58c02702dcf52eb50160cb4467614060a947b",
+    "DistributedDetectionDisproof/Defs.lean": "c4ab57bc62673c93076f7f005186504be44bb8c6f0b29f09e7b483d7340ccff0",
+    "DistributedDetectionDisproof/Disproof.lean": "ae661a2885491f626b54ea355aef0a792b172572419ff6bf99fd818dddca58a8",
+    "DistributedDetectionDisproof/Splitting.lean": "41167d199a8d4ce9d22101432059ad16e061699fb57b857a9abf60c9d762a840",
+    "DistributedDetectionDisproof/Witness.lean": "55719a3cafdb3ddc92289543d480ea81ba78e446366834b8aeda38c761979f2b",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "79d6c8d7506bc345f6343ec5af6b77e4981144126f85886f109a60cc03c407e3"
   },
   "per_file_code_signatures": {
     "DistributedDetectionDisproof.lean": {
-      "code_sha256": "3c57205785fb676c812b4b9323fc38db3ddd1cd4ae44df4be6d5cd2be2789203",
-      "code_lines": 3,
+      "code_sha256": "06d129fa5a851d31e25f8f41a2250e5cbbde1553b02130179a0bddfd8ce7fb25",
+      "code_lines": 4,
       "doc_slots": [
         [
-          3,
+          4,
           false,
           "mod_doc"
         ]
@@ -113,19 +395,58 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
-    "DistributedDetectionDisproof/Defs.lean": {
-      "code_sha256": "b99a657259e27fa816d6ca25547a7f75ff555fed55e8c68d973372129daddc10",
-      "code_lines": 38,
+    "DistributedDetectionDisproof/Attainment.lean": {
+      "code_sha256": "9250d15263d305695ae198ef72c0eea5b93cd4e167a1de71e90c6b558fd699be",
+      "code_lines": 192,
       "doc_slots": [
         [
-          4,
+          6,
           false,
           "mod_doc"
         ],
         [
-          7,
+          20,
           false,
           "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DistributedDetectionDisproof/Blend.lean": {
+      "code_sha256": "c7b98809de34a1a84e09ef5d43f49146603c8809160817799411f94c8209fe9c",
+      "code_lines": 77,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
         ],
         [
           9,
@@ -133,29 +454,42 @@
           "decl_doc"
         ],
         [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DistributedDetectionDisproof/Boundary.lean": {
+      "code_sha256": "32cabac43ccbc13cbcde4e2ee67feeda26104984cba29548a422fb6f250ad988",
+      "code_lines": 105,
+      "doc_slots": [
+        [
           11,
           false,
-          "decl_doc"
-        ],
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DistributedDetectionDisproof/Center.lean": {
+      "code_sha256": "be89fbd6b207c3fd245f60a46c98bfb42ee117ad92102e88c4ee0770b313a1f6",
+      "code_lines": 125,
+      "doc_slots": [
         [
-          13,
+          14,
           false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
+          "mod_doc"
         ],
         [
           28,
@@ -163,7 +497,106 @@
           "decl_doc"
         ],
         [
-          31,
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DistributedDetectionDisproof/Defs.lean": {
+      "code_sha256": "a744e990fda021a7ea933f1b51fb800038a50d5e60f915ac0e5539afedc2bf05",
+      "code_lines": 46,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
           false,
           "decl_doc"
         ]
@@ -173,7 +606,7 @@
       "unclosed_string": false
     },
     "DistributedDetectionDisproof/Disproof.lean": {
-      "code_sha256": "6c7dd57b3284c1b647836a0f82be37c9b45fea865b99488ab9bb6b5e3ff1faf3",
+      "code_sha256": "bc913776145c18138d7cf84cd88af12939628b5d01e5b196fc24767186d3d206",
       "code_lines": 509,
       "doc_slots": [
         [
@@ -197,8 +630,8 @@
       "unclosed_string": false
     },
     "DistributedDetectionDisproof/Sanity.lean": {
-      "code_sha256": "b2fccc6aab02e8a510b8d96e62e36de8d4dcbc1597348e54945be7ada6ec576a",
-      "code_lines": 223,
+      "code_sha256": "8cae72a4d09b394232c4e1c987c6be1485ba2323b3cc559c5977be70c56011c9",
+      "code_lines": 272,
       "doc_slots": [
         [
           10,
@@ -220,12 +653,55 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
+    "DistributedDetectionDisproof/Splitting.lean": {
+      "code_sha256": "941d11053f0d44a1dee590fc4e90aebbe7906e39b8207e1927313c7a8ecd9392",
+      "code_lines": 59,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
     "DistributedDetectionDisproof/Verify.lean": {
-      "code_sha256": "65c23a5096770643bf2e0dd44926cf8555126c6b897dfa66df7946370e05e4c7",
-      "code_lines": 5,
+      "code_sha256": "c6e8975d029c4506a41d36f9eda35a490f1d66ff5f109a03ff04ba41ce5a6f94",
+      "code_lines": 28,
       "doc_slots": [
         [
           3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DistributedDetectionDisproof/Witness.lean": {
+      "code_sha256": "f0e38f8481aa09a390fb881084ad43063de85c83b6af396c12e8734e79900089",
+      "code_lines": 63,
+      "doc_slots": [
+        [
+          10,
           false,
           "mod_doc"
         ]
@@ -249,54 +725,105 @@
     "file": "Sanity.lean",
     "spec_file": "Challenge.lean",
     "theorems": [
+      "Arxiv1903_05819.witness_both_split",
+      "Arxiv1903_05819.sanity_trainLaw_neg",
+      "Arxiv1903_05819.sanity_splitExponent_neg",
       "Arxiv1903_05819.sanity_isDeterministic_neg",
       "Arxiv1903_05819.sanity_fVI_neg",
+      "Arxiv1903_05819.witness_fVI_attains",
       "Arxiv1903_05819.sanity_probSimplex_pos",
       "Arxiv1903_05819.sanity_probSimplex_neg",
       "Arxiv1903_05819.sanity_isDeterministic_pos",
       "Arxiv1903_05819.sanity_weightedDiv_neg",
       "Arxiv1903_05819.sanity_inVI_pos",
       "Arxiv1903_05819.sanity_constraintVal_pos",
+      "Arxiv1903_05819.witness_split_finite",
+      "Arxiv1903_05819.sanity_splitExponent_pos",
+      "Arxiv1903_05819.witness_compressor_data",
       "Arxiv1903_05819.sanity_inVI_neg",
+      "Arxiv1903_05819.witness_feasible_event_mass",
+      "Arxiv1903_05819.witness_boundary_bound",
       "Arxiv1903_05819.sanity_constraintVal_neg",
+      "Arxiv1903_05819.sanity_compressors_pos",
       "Arxiv1903_05819.sanity_isChannel_neg",
+      "Arxiv1903_05819.sanity_testLaw_pos",
       "Arxiv1903_05819.sanity_kl_neg",
       "Arxiv1903_05819.sanity_fVI_pos",
+      "Arxiv1903_05819.sanity_testLaw_neg",
       "Arxiv1903_05819.sanity_kl_pos",
+      "Arxiv1903_05819.sanity_trainLaw_pos",
+      "Arxiv1903_05819.sanity_halves_neg",
       "Arxiv1903_05819.sanity_outDist_neg",
+      "Arxiv1903_05819.witness_kl_event_tilt",
       "Arxiv1903_05819.sanity_isChannel_pos",
       "Arxiv1903_05819.sanity_outDist_pos",
-      "Arxiv1903_05819.sanity_weightedDiv_pos"
+      "Arxiv1903_05819.sanity_compressors_neg",
+      "Arxiv1903_05819.sanity_weightedDiv_pos",
+      "Arxiv1903_05819.sanity_halves_pos",
+      "Arxiv1903_05819.witness_center_bounds",
+      "Arxiv1903_05819.witness_growing_gap"
     ],
-    "nonvacuous_witnesses": 0,
-    "positive_tests": 9,
-    "negative_tests": 9,
+    "nonvacuous_witnesses": 8,
+    "positive_tests": 14,
+    "negative_tests": 14,
     "errors": []
   },
-  "declarations_verified": 2,
-  "axioms_stdout_sha256": "b0ea6e24209eacf96a62d1e8ee53013932e613a26c2615d02e264a6377792867",
+  "declarations_verified": 25,
+  "axioms_stdout_sha256": "7edbf6551ea4743c4f1a0ac7eba18bbc4fb65baa261e341cda716c4a42354e14",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
       "Arxiv1903_05819.not_conjecture_5_strictly_positive": "Not   (∀ (K M L : Nat),     instLTNat.lt 0 K →       ∀ (W : Fin K → Fin M → Fin L → Real),         (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) →           (∀ (k : Fin K) (x : Fin M) (z : Fin L), Real.instLT.lt 0 (W k x z)) →             ∀ (V : Fin M → Fin L → Real),               Arxiv1903_05819.InVI V →                 ∀ (P1 P2 : Fin M → Real),                   Set.instMembership.mem (Arxiv1903_05819.probSimplex M) P1 →                     Set.instMembership.mem (Arxiv1903_05819.probSimplex M) P2 →                       (∀ (x : Fin M), Real.instLT.lt 0 (P1 x)) →                         (∀ (x : Fin M), Real.instLT.lt 0 (P2 x)) →                           ∀ (α lam : Real),                             Real.instLT.lt 0 α →                               Real.instLT.lt 0 lam →                                 Exists fun a =>                                   Exists fun b =>                                     And (Set.instMembership.mem (Arxiv1903_05819.probSimplex K) a)                                       (And (Set.instMembership.mem (Arxiv1903_05819.probSimplex K) b)                                         (And (Arxiv1903_05819.IsDeterministic a)                                           (And (Arxiv1903_05819.IsDeterministic b)                                             (∀ (a' b' : Fin K → Real),                                               Set.instMembership.mem (Arxiv1903_05819.probSimplex K) a' →                                                 Set.instMembership.mem (Arxiv1903_05819.probSimplex K) b' →                                                   ENNReal.instLE.le (Arxiv1903_05819.fVI α lam P1 P2 W a' b')                                                     (Arxiv1903_05819.fVI α lam P1 P2 W a b))))))",
-      "Arxiv1903_05819.not_conjecture_5": "Not   (∀ (K M L : Nat),     instLTNat.lt 0 K →       ∀ (W : Fin K → Fin M → Fin L → Real),         (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) →           ∀ (V : Fin M → Fin L → Real),             Arxiv1903_05819.InVI V →               ∀ (P1 P2 : Fin M → Real),                 Set.instMembership.mem (Arxiv1903_05819.probSimplex M) P1 →                   Set.instMembership.mem (Arxiv1903_05819.probSimplex M) P2 →                     ∀ (α lam : Real),                       Real.instLE.le 0 α →                         Real.instLE.le 0 lam →                           Exists fun a =>                             Exists fun b =>                               And (Set.instMembership.mem (Arxiv1903_05819.probSimplex K) a)                                 (And (Set.instMembership.mem (Arxiv1903_05819.probSimplex K) b)                                   (And (Arxiv1903_05819.IsDeterministic a)                                     (And (Arxiv1903_05819.IsDeterministic b)                                       (∀ (a' b' : Fin K → Real),                                         Set.instMembership.mem (Arxiv1903_05819.probSimplex K) a' →                                           Set.instMembership.mem (Arxiv1903_05819.probSimplex K) b' →                                             ENNReal.instLE.le (Arxiv1903_05819.fVI α lam P1 P2 W a' b')                                               (Arxiv1903_05819.fVI α lam P1 P2 W a b))))))"
+      "Arxiv1903_05819.not_conjecture_5": "Not   (∀ (K M L : Nat),     instLTNat.lt 0 K →       ∀ (W : Fin K → Fin M → Fin L → Real),         (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) →           ∀ (V : Fin M → Fin L → Real),             Arxiv1903_05819.InVI V →               ∀ (P1 P2 : Fin M → Real),                 Set.instMembership.mem (Arxiv1903_05819.probSimplex M) P1 →                   Set.instMembership.mem (Arxiv1903_05819.probSimplex M) P2 →                     ∀ (α lam : Real),                       Real.instLE.le 0 α →                         Real.instLE.le 0 lam →                           Exists fun a =>                             Exists fun b =>                               And (Set.instMembership.mem (Arxiv1903_05819.probSimplex K) a)                                 (And (Set.instMembership.mem (Arxiv1903_05819.probSimplex K) b)                                   (And (Arxiv1903_05819.IsDeterministic a)                                     (And (Arxiv1903_05819.IsDeterministic b)                                       (∀ (a' b' : Fin K → Real),                                         Set.instMembership.mem (Arxiv1903_05819.probSimplex K) a' →                                           Set.instMembership.mem (Arxiv1903_05819.probSimplex K) b' →                                             ENNReal.instLE.le (Arxiv1903_05819.fVI α lam P1 P2 W a' b')                                               (Arxiv1903_05819.fVI α lam P1 P2 W a b))))))",
+      "Arxiv1903_05819.compressor_data": "∀ (e : Real),   Real.instLT.lt 0 e →     Real.instLE.le e (1 / 1000) →       And (Set.instMembership.mem (Arxiv1903_05819.probSimplex 4) (Arxiv1903_05819.trainLaw e))         (And (Set.instMembership.mem (Arxiv1903_05819.probSimplex 4) (Arxiv1903_05819.testLaw e))           (And (∀ (x : Fin 4), Real.instLT.lt 0 (Arxiv1903_05819.trainLaw e x))             (And (∀ (x : Fin 4), Real.instLT.lt 0 (Arxiv1903_05819.testLaw e x))               (And (Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) Arxiv1903_05819.halves)                 (∀ (k : Fin 2),                   And (Arxiv1903_05819.InVI (Arxiv1903_05819.compressors k))                     (∀ (x : Fin 4), Arxiv1903_05819.IsDeterministic (Arxiv1903_05819.compressors k x)))))))",
+      "Arxiv1903_05819.kl_event_tilt": "∀ {L : Nat} {Q R : Fin L → Real},   Set.instMembership.mem (Arxiv1903_05819.probSimplex L) Q →     Set.instMembership.mem (Arxiv1903_05819.probSimplex L) R →       ∀ (E : Finset (Fin L)) (t : Real),         ENNReal.instLE.le           (ENNReal.ofReal             (instHSub.hSub (instHMul.hMul t (E.sum fun z => Q z))               (instHMul.hMul (instHSub.hSub (Real.exp t) 1) (E.sum fun z => R z))))           (Arxiv1903_05819.kl Q R)",
+      "Arxiv1903_05819.feasible_event_mass": "∀ (Q Qt : Fin 2 → Fin 3 → Real),   (∀ (k : Fin 2), Set.instMembership.mem (Arxiv1903_05819.probSimplex 3) (Q k)) →     (∀ (k : Fin 2), Set.instMembership.mem (Arxiv1903_05819.probSimplex 3) (Qt k)) →       ENNReal.instLE.le           (Arxiv1903_05819.constraintVal 1 Arxiv1903_05819.halves Arxiv1903_05819.halves Arxiv1903_05819.compressors Q             Qt)           (ENNReal.ofReal (1 / 100)) →         Real.instLE.le (159 / 400)           (instHDiv.hDiv (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (Q 0 2) (Q 1 1)) (Qt 0 1)) (Qt 1 0)) 2)",
+      "Arxiv1903_05819.center_bounds": "∀ (e : Real),   Real.instLT.lt 0 e →     Real.instLE.le e (1 / 1000) →       And         (ENNReal.instPartialOrder.lt (ENNReal.ofReal (3379 / 2000))           (Arxiv1903_05819.splitExponent e Arxiv1903_05819.halves Arxiv1903_05819.halves))         (ENNReal.instLE.le           (ENNReal.ofReal             (instHSub.hSub (instHMul.hMul (159 / 400) (Real.log (instHDiv.hDiv 1 e)))               (instHMul.hMul 2 (instHSub.hSub 1 e))))           (Arxiv1903_05819.splitExponent e Arxiv1903_05819.halves Arxiv1903_05819.halves))",
+      "Arxiv1903_05819.boundary_bound": "∀ (e : Real),   Real.instLT.lt 0 e →     Real.instLE.le e (1 / 1000) →       ∀ (a b : Fin 2 → Real),         Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) a →           Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) b →             Or (Exists fun i => Eq (a i) 0) (Exists fun i => Eq (b i) 0) →               And                 (ENNReal.instLE.le (Arxiv1903_05819.splitExponent e a b)                   (ENNReal.ofReal (instHMul.hMul 2 (Real.log (1000 / 499)))))                 (Real.instLT.lt (instHMul.hMul 2 (Real.log (1000 / 499))) (7 / 5))",
+      "Arxiv1903_05819.split_finite": "∀ (e : Real),   Real.instLT.lt 0 e →     Real.instLE.le e (1 / 1000) →       ∀ (a b : Fin 2 → Real), ENNReal.instPartialOrder.lt (Arxiv1903_05819.splitExponent e a b) ENNReal.instTop.top",
+      "Arxiv1903_05819.fVI_attains": "∀ {P1 P2 : Fin 4 → Real} {W : Fin 2 → Fin 4 → Fin 3 → Real},   (∀ (k : Fin 2), Arxiv1903_05819.IsChannel (W k)) →     (∀ (k : Fin 2) (z : Fin 3), Real.instLT.lt 0 (Arxiv1903_05819.outDist P1 (W k) z)) →       (∀ (k : Fin 2) (z : Fin 3), Real.instLT.lt 0 (Arxiv1903_05819.outDist P2 (W k) z)) →         Exists fun a =>           Exists fun b =>             And (Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) a)               (And (Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) b)                 (∀ (c d : Fin 2 → Real),                   Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) c →                     Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) d →                       ENNReal.instLE.le (Arxiv1903_05819.fVI 1 (1 / 100) P1 P2 W c d)                         (Arxiv1903_05819.fVI 1 (1 / 100) P1 P2 W a b)))",
+      "Arxiv1903_05819.both_split": "∀ (e : Real),   Real.instLT.lt 0 e →     Real.instLE.le e (1 / 1000) →       And         (Exists fun a =>           Exists fun b =>             And (Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) a)               (And (Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) b)                 (∀ (c d : Fin 2 → Real),                   Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) c →                     Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) d →                       ENNReal.instLE.le (Arxiv1903_05819.splitExponent e c d) (Arxiv1903_05819.splitExponent e a b))))         (∀ (a b : Fin 2 → Real),           Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) a →             Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) b →               (∀ (c d : Fin 2 → Real),                   Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) c →                     Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) d →                       ENNReal.instLE.le (Arxiv1903_05819.splitExponent e c d) (Arxiv1903_05819.splitExponent e a b)) →                 And (∀ (k : Fin 2), Real.instLT.lt 0 (a k)) (∀ (k : Fin 2), Real.instLT.lt 0 (b k)))",
+      "Arxiv1903_05819.growing_gap": "∀ (B : Real),   Exists fun δ =>     And (Real.instLT.lt 0 δ)       (And (Real.instLE.le δ (1 / 1000))         (∀ (e : Real),           Real.instLT.lt 0 e →             Real.instLE.le e δ →               ∀ (a b : Fin 2 → Real),                 Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) a →                   Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) b →                     Or (Exists fun i => Eq (a i) 0) (Exists fun i => Eq (b i) 0) →                       Real.instLT.lt B                         (instHSub.hSub                           (Arxiv1903_05819.splitExponent e Arxiv1903_05819.halves Arxiv1903_05819.halves).toReal                           (Arxiv1903_05819.splitExponent e a b).toReal)))",
+      "Arxiv1903_05819.kl_self": "∀ {L : Nat} (Q : Fin L → Real), Eq (Arxiv1903_05819.kl Q Q) 0",
+      "Arxiv1903_05819.fVI_le_of_feasible_p": "∀ {K M L : Nat} {α lam : Real} {P1 P2 : Fin M → Real} {W : Fin K → Fin M → Fin L → Real} {a b : Fin K → Real}   (Q Qt : Fin K → Fin L → Real),   (∀ (k : Fin K), Set.instMembership.mem (Arxiv1903_05819.probSimplex L) (Q k)) →     (∀ (k : Fin K), Set.instMembership.mem (Arxiv1903_05819.probSimplex L) (Qt k)) →       ∀ (Pt : Fin M → Real),         Set.instMembership.mem (Arxiv1903_05819.probSimplex M) Pt →           ENNReal.instLE.le (Arxiv1903_05819.weightedDiv α a b W Q Qt Pt Pt) (ENNReal.ofReal lam) →             ENNReal.instLE.le (Arxiv1903_05819.fVI α lam P1 P2 W a b) (Arxiv1903_05819.weightedDiv α a b W Q Qt P2 P1)",
+      "Arxiv1903_05819.compressors_channel": "∀ (k : Fin 2), Arxiv1903_05819.IsChannel (Arxiv1903_05819.compressors k)",
+      "Arxiv1903_05819.compressors_onto": "∀ (k : Fin 2),   And (Arxiv1903_05819.InVI (Arxiv1903_05819.compressors k))     (∀ (x : Fin 4), Arxiv1903_05819.IsDeterministic (Arxiv1903_05819.compressors k x))",
+      "Arxiv1903_05819.halves_mem": "Set.instMembership.mem (Arxiv1903_05819.probSimplex 2) Arxiv1903_05819.halves",
+      "Arxiv1903_05819.source_pos": "∀ (e : Real),   Real.instLT.lt 0 e →     Real.instLE.le e (1 / 1000) →       And (∀ (x : Fin 4), Real.instLT.lt 0 (Arxiv1903_05819.trainLaw e x))         (∀ (x : Fin 4), Real.instLT.lt 0 (Arxiv1903_05819.testLaw e x))",
+      "Arxiv1903_05819.trainLaw_mem": "∀ (e : Real),   Real.instLT.lt 0 e →     Real.instLE.le e (1 / 1000) → Set.instMembership.mem (Arxiv1903_05819.probSimplex 4) (Arxiv1903_05819.trainLaw e)",
+      "Arxiv1903_05819.testLaw_mem": "∀ (e : Real),   Real.instLT.lt 0 e →     Real.instLE.le e (1 / 1000) → Set.instMembership.mem (Arxiv1903_05819.probSimplex 4) (Arxiv1903_05819.testLaw e)",
+      "Arxiv1903_05819.output_mem": "∀ {P : Fin 4 → Real},   Set.instMembership.mem (Arxiv1903_05819.probSimplex 4) P →     ∀ (k : Fin 2),       Set.instMembership.mem (Arxiv1903_05819.probSimplex 3) (Arxiv1903_05819.outDist P (Arxiv1903_05819.compressors k))",
+      "Arxiv1903_05819.output_pos": "∀ {P : Fin 4 → Real},   (∀ (x : Fin 4), Real.instLT.lt 0 (P x)) →     ∀ (k : Fin 2) (z : Fin 3), Real.instLT.lt 0 (Arxiv1903_05819.outDist P (Arxiv1903_05819.compressors k) z)",
+      "Arxiv1903_05819.blend_mem": "∀ {L : Nat} {s : Real} {Q R : Fin L → Real},   Real.instLE.le 0 s →     Real.instLE.le s 1 →       Set.instMembership.mem (Arxiv1903_05819.probSimplex L) Q →         Set.instMembership.mem (Arxiv1903_05819.probSimplex L) R →           Set.instMembership.mem (Arxiv1903_05819.probSimplex L) (Arxiv1903_05819.blend s Q R)",
+      "Arxiv1903_05819.kl_diag": "∀ {L : Nat} (P : Fin L → Real), Eq (Arxiv1903_05819.kl P P) 0",
+      "Arxiv1903_05819.kl_blend_le": "∀ {L : Nat} {s : Real} {Q R P : Fin L → Real},   Real.instLT.lt 0 s →     Real.instLT.lt s 1 →       Set.instMembership.mem (Arxiv1903_05819.probSimplex L) Q →         Set.instMembership.mem (Arxiv1903_05819.probSimplex L) R →           (∀ (z : Fin L), Real.instLE.le 0 (P z)) →             ENNReal.instLE.le (Arxiv1903_05819.kl (Arxiv1903_05819.blend s Q R) P)               (instHAdd.hAdd (instHMul.hMul (ENNReal.ofReal (instHSub.hSub 1 s)) (Arxiv1903_05819.kl Q P))                 (instHMul.hMul (ENNReal.ofReal s) (Arxiv1903_05819.kl R P)))",
+      "Arxiv1903_05819.kl_bound": "∀ {L : Nat} {P : Fin L → Real},   (∀ (z : Fin L), Real.instLT.lt 0 (P z)) →     Exists fun B =>       And (Ne B ENNReal.instTop.top)         (∀ (Q : Fin L → Real),           Set.instMembership.mem (Arxiv1903_05819.probSimplex L) Q → ENNReal.instLE.le (Arxiv1903_05819.kl Q P) B)"
     },
-    "verify_axiom_queries_count": 2,
+    "verify_axiom_queries_count": 25,
     "trusted_definition_surface": [
       "Arxiv1903_05819.InVI (DistributedDetectionDisproof.Defs)",
       "Arxiv1903_05819.IsChannel (DistributedDetectionDisproof.Defs)",
       "Arxiv1903_05819.IsDeterministic (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.blend (DistributedDetectionDisproof.Blend)",
+      "Arxiv1903_05819.compressors (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.compressors._proof_1 (DistributedDetectionDisproof.Defs)",
       "Arxiv1903_05819.constraintVal (DistributedDetectionDisproof.Defs)",
       "Arxiv1903_05819.fVI (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.halves (DistributedDetectionDisproof.Defs)",
       "Arxiv1903_05819.kl (DistributedDetectionDisproof.Defs)",
       "Arxiv1903_05819.outDist (DistributedDetectionDisproof.Defs)",
       "Arxiv1903_05819.probSimplex (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.splitExponent (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.splitExponent._proof_1 (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.testLaw (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.trainLaw (DistributedDetectionDisproof.Defs)",
+      "Arxiv1903_05819.trainLaw._proof_1 (DistributedDetectionDisproof.Defs)",
       "Arxiv1903_05819.weightedDiv (DistributedDetectionDisproof.Defs)"
     ],
-    "custom_definition_count": 9,
-    "spec_comparator_checked": 11,
-    "spec_comparator_theorems_checked": 2,
-    "spec_comparator_definitions_checked": 9,
+    "custom_definition_count": 18,
+    "spec_comparator_checked": 25,
+    "spec_comparator_theorems_checked": 11,
+    "spec_comparator_definitions_checked": 14,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -305,27 +832,103 @@
     "spec_module": "Challenge",
     "statements": {
       "Arxiv1903_05819.not_conjecture_5_strictly_positive": "¬∀ (K M L : ℕ), 0 < K → ∀ (W : Fin K → Fin M → Fin L → ℝ), (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) → (∀ (k : Fin K) (x : Fin M) (z : Fin L), 0 < W k x z) → ∀ (V : Fin M → Fin L → ℝ), Arxiv1903_05819.InVI V → ∀ (P1 P2 : Fin M → ℝ), P1 ∈ Arxiv1903_05819.probSimplex M → P2 ∈ Arxiv1903_05819.probSimplex M → (∀ (x : Fin M), 0 < P1 x) → (∀ (x : Fin M), 0 < P2 x) → ∀ (α lam : ℝ), 0 < α → 0 < lam → ∃ (a : Fin K → ℝ) (b : Fin K → ℝ), a ∈ Arxiv1903_05819.probSimplex K ∧ b ∈ Arxiv1903_05819.probSimplex K ∧ Arxiv1903_05819.IsDeterministic a ∧ Arxiv1903_05819.IsDeterministic b ∧ ∀ (a' b' : Fin K → ℝ), a' ∈ Arxiv1903_05819.probSimplex K → b' ∈ Arxiv1903_05819.probSimplex K → Arxiv1903_05819.fVI α lam P1 P2 W a' b' ≤ Arxiv1903_05819.fVI α lam P1 P2 W a b",
-      "Arxiv1903_05819.not_conjecture_5": "¬∀ (K M L : ℕ), 0 < K → ∀ (W : Fin K → Fin M → Fin L → ℝ), (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) → ∀ (V : Fin M → Fin L → ℝ), Arxiv1903_05819.InVI V → ∀ (P1 P2 : Fin M → ℝ), P1 ∈ Arxiv1903_05819.probSimplex M → P2 ∈ Arxiv1903_05819.probSimplex M → ∀ (α lam : ℝ), 0 ≤ α → 0 ≤ lam → ∃ (a : Fin K → ℝ) (b : Fin K → ℝ), a ∈ Arxiv1903_05819.probSimplex K ∧ b ∈ Arxiv1903_05819.probSimplex K ∧ Arxiv1903_05819.IsDeterministic a ∧ Arxiv1903_05819.IsDeterministic b ∧ ∀ (a' b' : Fin K → ℝ), a' ∈ Arxiv1903_05819.probSimplex K → b' ∈ Arxiv1903_05819.probSimplex K → Arxiv1903_05819.fVI α lam P1 P2 W a' b' ≤ Arxiv1903_05819.fVI α lam P1 P2 W a b"
+      "Arxiv1903_05819.not_conjecture_5": "¬∀ (K M L : ℕ), 0 < K → ∀ (W : Fin K → Fin M → Fin L → ℝ), (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) → ∀ (V : Fin M → Fin L → ℝ), Arxiv1903_05819.InVI V → ∀ (P1 P2 : Fin M → ℝ), P1 ∈ Arxiv1903_05819.probSimplex M → P2 ∈ Arxiv1903_05819.probSimplex M → ∀ (α lam : ℝ), 0 ≤ α → 0 ≤ lam → ∃ (a : Fin K → ℝ) (b : Fin K → ℝ), a ∈ Arxiv1903_05819.probSimplex K ∧ b ∈ Arxiv1903_05819.probSimplex K ∧ Arxiv1903_05819.IsDeterministic a ∧ Arxiv1903_05819.IsDeterministic b ∧ ∀ (a' b' : Fin K → ℝ), a' ∈ Arxiv1903_05819.probSimplex K → b' ∈ Arxiv1903_05819.probSimplex K → Arxiv1903_05819.fVI α lam P1 P2 W a' b' ≤ Arxiv1903_05819.fVI α lam P1 P2 W a b",
+      "Arxiv1903_05819.compressor_data": "∀ (e : ℝ), 0 < e → e ≤ 1 / 1000 → Arxiv1903_05819.trainLaw e ∈ Arxiv1903_05819.probSimplex 4 ∧ Arxiv1903_05819.testLaw e ∈ Arxiv1903_05819.probSimplex 4 ∧ (∀ (x : Fin 4), 0 < Arxiv1903_05819.trainLaw e x) ∧ (∀ (x : Fin 4), 0 < Arxiv1903_05819.testLaw e x) ∧ Arxiv1903_05819.halves ∈ Arxiv1903_05819.probSimplex 2 ∧ ∀ (k : Fin 2), Arxiv1903_05819.InVI (Arxiv1903_05819.compressors k) ∧ ∀ (x : Fin 4), Arxiv1903_05819.IsDeterministic (Arxiv1903_05819.compressors k x)",
+      "Arxiv1903_05819.kl_event_tilt": "∀ {L : ℕ} {Q R : Fin L → ℝ}, Q ∈ Arxiv1903_05819.probSimplex L → R ∈ Arxiv1903_05819.probSimplex L → ∀ (E : Finset (Fin L)) (t : ℝ), ENNReal.ofReal (t * ∑ z ∈ E, Q z - (Real.exp t - 1) * ∑ z ∈ E, R z) ≤ Arxiv1903_05819.kl Q R",
+      "Arxiv1903_05819.feasible_event_mass": "∀ (Q Qt : Fin 2 → Fin 3 → ℝ), (∀ (k : Fin 2), Q k ∈ Arxiv1903_05819.probSimplex 3) → (∀ (k : Fin 2), Qt k ∈ Arxiv1903_05819.probSimplex 3) → Arxiv1903_05819.constraintVal 1 Arxiv1903_05819.halves Arxiv1903_05819.halves Arxiv1903_05819.compressors Q Qt ≤ ENNReal.ofReal (1 / 100) → 159 / 400 ≤ (Q 0 2 + Q 1 1 + Qt 0 1 + Qt 1 0) / 2",
+      "Arxiv1903_05819.center_bounds": "∀ (e : ℝ), 0 < e → e ≤ 1 / 1000 → ENNReal.ofReal (3379 / 2000) < Arxiv1903_05819.splitExponent e Arxiv1903_05819.halves Arxiv1903_05819.halves ∧ ENNReal.ofReal (159 / 400 * Real.log (1 / e) - 2 * (1 - e)) ≤ Arxiv1903_05819.splitExponent e Arxiv1903_05819.halves Arxiv1903_05819.halves",
+      "Arxiv1903_05819.boundary_bound": "∀ (e : ℝ), 0 < e → e ≤ 1 / 1000 → ∀ (a b : Fin 2 → ℝ), a ∈ Arxiv1903_05819.probSimplex 2 → b ∈ Arxiv1903_05819.probSimplex 2 → ((∃ (i : Fin 2), a i = 0) ∨ ∃ (i : Fin 2), b i = 0) → Arxiv1903_05819.splitExponent e a b ≤ ENNReal.ofReal (2 * Real.log (1000 / 499)) ∧ 2 * Real.log (1000 / 499) < 7 / 5",
+      "Arxiv1903_05819.split_finite": "∀ (e : ℝ), 0 < e → e ≤ 1 / 1000 → ∀ (a b : Fin 2 → ℝ), Arxiv1903_05819.splitExponent e a b < ⊤",
+      "Arxiv1903_05819.fVI_attains": "∀ {P1 P2 : Fin 4 → ℝ} {W : Fin 2 → Fin 4 → Fin 3 → ℝ}, (∀ (k : Fin 2), Arxiv1903_05819.IsChannel (W k)) → (∀ (k : Fin 2) (z : Fin 3), 0 < Arxiv1903_05819.outDist P1 (W k) z) → (∀ (k : Fin 2) (z : Fin 3), 0 < Arxiv1903_05819.outDist P2 (W k) z) → ∃ (a : Fin 2 → ℝ) (b : Fin 2 → ℝ), a ∈ Arxiv1903_05819.probSimplex 2 ∧ b ∈ Arxiv1903_05819.probSimplex 2 ∧ ∀ (c d : Fin 2 → ℝ), c ∈ Arxiv1903_05819.probSimplex 2 → d ∈ Arxiv1903_05819.probSimplex 2 → Arxiv1903_05819.fVI 1 (1 / 100) P1 P2 W c d ≤ Arxiv1903_05819.fVI 1 (1 / 100) P1 P2 W a b",
+      "Arxiv1903_05819.both_split": "∀ (e : ℝ), 0 < e → e ≤ 1 / 1000 → (∃ (a : Fin 2 → ℝ) (b : Fin 2 → ℝ), a ∈ Arxiv1903_05819.probSimplex 2 ∧ b ∈ Arxiv1903_05819.probSimplex 2 ∧ ∀ (c d : Fin 2 → ℝ), c ∈ Arxiv1903_05819.probSimplex 2 → d ∈ Arxiv1903_05819.probSimplex 2 → Arxiv1903_05819.splitExponent e c d ≤ Arxiv1903_05819.splitExponent e a b) ∧ ∀ (a b : Fin 2 → ℝ), a ∈ Arxiv1903_05819.probSimplex 2 → b ∈ Arxiv1903_05819.probSimplex 2 → (∀ (c d : Fin 2 → ℝ), c ∈ Arxiv1903_05819.probSimplex 2 → d ∈ Arxiv1903_05819.probSimplex 2 → Arxiv1903_05819.splitExponent e c d ≤ Arxiv1903_05819.splitExponent e a b) → (∀ (k : Fin 2), 0 < a k) ∧ ∀ (k : Fin 2), 0 < b k",
+      "Arxiv1903_05819.growing_gap": "∀ (B : ℝ), ∃ (δ : ℝ), 0 < δ ∧ δ ≤ 1 / 1000 ∧ ∀ (e : ℝ), 0 < e → e ≤ δ → ∀ (a b : Fin 2 → ℝ), a ∈ Arxiv1903_05819.probSimplex 2 → b ∈ Arxiv1903_05819.probSimplex 2 → ((∃ (i : Fin 2), a i = 0) ∨ ∃ (i : Fin 2), b i = 0) → B < (Arxiv1903_05819.splitExponent e Arxiv1903_05819.halves Arxiv1903_05819.halves).toReal - (Arxiv1903_05819.splitExponent e a b).toReal"
     },
     "statement_sha256": {
       "Arxiv1903_05819.not_conjecture_5_strictly_positive": "ce8bfabb45b95b5b6d551a612c63f06f7b26c25063b5b423ef5f53b16fca6e86",
-      "Arxiv1903_05819.not_conjecture_5": "f3e7fa15b3b8bd4d09bd2c52969e33c14ea07321838178630b57dd9228e43d19"
+      "Arxiv1903_05819.not_conjecture_5": "f3e7fa15b3b8bd4d09bd2c52969e33c14ea07321838178630b57dd9228e43d19",
+      "Arxiv1903_05819.compressor_data": "85bb1ba91f630042080b2e6a2e58d0b377e6bb47c7d079ae2037de2c10bdd4c4",
+      "Arxiv1903_05819.kl_event_tilt": "7e3fbeff5a5c97b213c17271a14b046a41347c4ef8a5d91940437e544cd78736",
+      "Arxiv1903_05819.feasible_event_mass": "69eb38ab9c9ec52b858b6deba3c6fac4805d5a09ee98aacb40d40ded94a1d481",
+      "Arxiv1903_05819.center_bounds": "7e322c854619a673795b1e73eeaf5ec9595667046cc8989cd451cca7339d5b78",
+      "Arxiv1903_05819.boundary_bound": "4958b09c8bf4c2bcf603642351d1219fe760678a53e8fb2dd7fa21e8efce3de8",
+      "Arxiv1903_05819.split_finite": "74a7e0e3f8e3671f6b3d0f7c6dc4d4bd01e564337f9eca0c479d16d8a75a78fc",
+      "Arxiv1903_05819.fVI_attains": "2e53fbd1c8db521579e7f6c4f069ce1636cd6fe2147b7a2b6366b7ff889f9541",
+      "Arxiv1903_05819.both_split": "2750e5c526e8f37b21416aee05fdc6233a5049bb803241282ce8d0012caaf4cc",
+      "Arxiv1903_05819.growing_gap": "9b8b64c81654d18e333f28966c5e086105efae1d646439fa0638c663268f249a"
     },
     "binders": {
       "Arxiv1903_05819.not_conjecture_5_strictly_positive": 0,
-      "Arxiv1903_05819.not_conjecture_5": 0
+      "Arxiv1903_05819.not_conjecture_5": 0,
+      "Arxiv1903_05819.compressor_data": 3,
+      "Arxiv1903_05819.kl_event_tilt": 7,
+      "Arxiv1903_05819.feasible_event_mass": 5,
+      "Arxiv1903_05819.center_bounds": 3,
+      "Arxiv1903_05819.boundary_bound": 8,
+      "Arxiv1903_05819.split_finite": 5,
+      "Arxiv1903_05819.fVI_attains": 6,
+      "Arxiv1903_05819.both_split": 3,
+      "Arxiv1903_05819.growing_gap": 1
     },
     "witness_coverage": {
       "Arxiv1903_05819.not_conjecture_5_strictly_positive": "inapplicable",
-      "Arxiv1903_05819.not_conjecture_5": "inapplicable"
+      "Arxiv1903_05819.not_conjecture_5": "inapplicable",
+      "Arxiv1903_05819.compressor_data": "required",
+      "Arxiv1903_05819.kl_event_tilt": "required",
+      "Arxiv1903_05819.feasible_event_mass": "required",
+      "Arxiv1903_05819.center_bounds": "required",
+      "Arxiv1903_05819.boundary_bound": "required",
+      "Arxiv1903_05819.split_finite": "required",
+      "Arxiv1903_05819.fVI_attains": "required",
+      "Arxiv1903_05819.both_split": "required",
+      "Arxiv1903_05819.growing_gap": "inapplicable"
     },
     "nonvacuity": {
       "Arxiv1903_05819.not_conjecture_5_strictly_positive": "True",
-      "Arxiv1903_05819.not_conjecture_5": "True"
+      "Arxiv1903_05819.not_conjecture_5": "True",
+      "Arxiv1903_05819.compressor_data": "∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1 / 1000), True",
+      "Arxiv1903_05819.kl_event_tilt": "∃ (L : ℕ) (Q : Fin L → ℝ) (R : Fin L → ℝ) (_ : Q ∈ Arxiv1903_05819.probSimplex L) (_ : R ∈ Arxiv1903_05819.probSimplex L) (E : Finset (Fin L)) (t : ℝ), True",
+      "Arxiv1903_05819.feasible_event_mass": "∃ (Q : Fin 2 → Fin 3 → ℝ) (Qt : Fin 2 → Fin 3 → ℝ) (_ : ∀ (k : Fin 2), Q k ∈ Arxiv1903_05819.probSimplex 3) (_ : ∀ (k : Fin 2), Qt k ∈ Arxiv1903_05819.probSimplex 3) (_ : Arxiv1903_05819.constraintVal 1 Arxiv1903_05819.halves Arxiv1903_05819.halves Arxiv1903_05819.compressors Q Qt ≤ ENNReal.ofReal (1 / 100)), True",
+      "Arxiv1903_05819.center_bounds": "∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1 / 1000), True",
+      "Arxiv1903_05819.boundary_bound": "∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1 / 1000) (a : Fin 2 → ℝ) (b : Fin 2 → ℝ) (_ : a ∈ Arxiv1903_05819.probSimplex 2) (_ : b ∈ Arxiv1903_05819.probSimplex 2) (_ : (∃ (i : Fin 2), a i = 0) ∨ ∃ (i : Fin 2), b i = 0), True",
+      "Arxiv1903_05819.split_finite": "∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1 / 1000) (a : Fin 2 → ℝ) (b : Fin 2 → ℝ), True",
+      "Arxiv1903_05819.fVI_attains": "∃ (P1 : Fin 4 → ℝ) (P2 : Fin 4 → ℝ) (W : Fin 2 → Fin 4 → Fin 3 → ℝ) (_ : ∀ (k : Fin 2), Arxiv1903_05819.IsChannel (W k)) (_ : ∀ (k : Fin 2) (z : Fin 3), 0 < Arxiv1903_05819.outDist P1 (W k) z) (_ : ∀ (k : Fin 2) (z : Fin 3), 0 < Arxiv1903_05819.outDist P2 (W k) z), True",
+      "Arxiv1903_05819.both_split": "∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1 / 1000), True",
+      "Arxiv1903_05819.growing_gap": "∃ (B : ℝ), True"
     },
     "witnesses": {
+      "Arxiv1903_05819.both_split": [
+        "Arxiv1903_05819.witness_both_split",
+        "Arxiv1903_05819.witness_center_bounds",
+        "Arxiv1903_05819.witness_compressor_data"
+      ],
+      "Arxiv1903_05819.boundary_bound": [
+        "Arxiv1903_05819.witness_boundary_bound"
+      ],
+      "Arxiv1903_05819.center_bounds": [
+        "Arxiv1903_05819.witness_both_split",
+        "Arxiv1903_05819.witness_center_bounds",
+        "Arxiv1903_05819.witness_compressor_data"
+      ],
+      "Arxiv1903_05819.compressor_data": [
+        "Arxiv1903_05819.witness_both_split",
+        "Arxiv1903_05819.witness_center_bounds",
+        "Arxiv1903_05819.witness_compressor_data"
+      ],
+      "Arxiv1903_05819.fVI_attains": [
+        "Arxiv1903_05819.witness_fVI_attains"
+      ],
+      "Arxiv1903_05819.feasible_event_mass": [
+        "Arxiv1903_05819.witness_feasible_event_mass"
+      ],
+      "Arxiv1903_05819.growing_gap": [],
+      "Arxiv1903_05819.kl_event_tilt": [
+        "Arxiv1903_05819.witness_kl_event_tilt"
+      ],
       "Arxiv1903_05819.not_conjecture_5": [],
-      "Arxiv1903_05819.not_conjecture_5_strictly_positive": []
+      "Arxiv1903_05819.not_conjecture_5_strictly_positive": [],
+      "Arxiv1903_05819.split_finite": [
+        "Arxiv1903_05819.witness_split_finite"
+      ]
     },
     "surface": [
       "Arxiv1903_05819.fVI",
@@ -336,7 +939,12 @@
       "Arxiv1903_05819.probSimplex",
       "Arxiv1903_05819.IsDeterministic",
       "Arxiv1903_05819.InVI",
-      "Arxiv1903_05819.IsChannel"
+      "Arxiv1903_05819.IsChannel",
+      "Arxiv1903_05819.compressors",
+      "Arxiv1903_05819.halves",
+      "Arxiv1903_05819.testLaw",
+      "Arxiv1903_05819.trainLaw",
+      "Arxiv1903_05819.splitExponent"
     ],
     "domain_model_surface": [
       "Arxiv1903_05819.fVI",
@@ -347,9 +955,78 @@
       "Arxiv1903_05819.probSimplex",
       "Arxiv1903_05819.IsDeterministic",
       "Arxiv1903_05819.InVI",
-      "Arxiv1903_05819.IsChannel"
+      "Arxiv1903_05819.IsChannel",
+      "Arxiv1903_05819.compressors",
+      "Arxiv1903_05819.halves",
+      "Arxiv1903_05819.testLaw",
+      "Arxiv1903_05819.trainLaw",
+      "Arxiv1903_05819.splitExponent"
     ],
     "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.both_split",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.boundary_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "Arxiv1903_05819.boundary_bound",
+        "details": [
+          "Real.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.center_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "Arxiv1903_05819.center_bounds",
+        "details": [
+          "Real.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.compressor_data",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
       {
         "file": "Challenge",
         "line": null,
@@ -374,6 +1051,60 @@
         "file": "Challenge",
         "line": null,
         "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.fVI_attains",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.feasible_event_mass",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.growing_gap",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "Arxiv1903_05819.growing_gap",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.halves",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
         "declaration": "Arxiv1903_05819.kl",
         "details": [
           "HDiv.hDiv",
@@ -390,10 +1121,95 @@
           "Real.log"
         ],
         "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.splitExponent",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.split_finite",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.testLaw",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "Arxiv1903_05819.trainLaw",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
       }
     ],
     "orphan_instances": [],
     "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "Arxiv1903_05819.witness_both_split",
+        "statement": "∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1 / 1000), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.trainLaw"
+        ],
+        "name": "Arxiv1903_05819.sanity_trainLaw_neg",
+        "statement": "Arxiv1903_05819.trainLaw (1 / 1000) 0 ≠ 499 / 1000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.splitExponent",
+          "Arxiv1903_05819.halves"
+        ],
+        "name": "Arxiv1903_05819.sanity_splitExponent_neg",
+        "statement": "Arxiv1903_05819.splitExponent (1 / 1000) Arxiv1903_05819.halves Arxiv1903_05819.halves ≠ ⊤"
+      },
       {
         "axioms": [
           "propext",
@@ -421,6 +1237,21 @@
         ],
         "name": "Arxiv1903_05819.sanity_fVI_neg",
         "statement": "Arxiv1903_05819.fVI 1 0 ![1, 0] ![0, 1] (fun (x : Fin 1) (x_1 z : Fin 2) => if x_1 = z then 1 else 0) ![1] ![1] ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.IsChannel",
+          "Arxiv1903_05819.outDist"
+        ],
+        "name": "Arxiv1903_05819.witness_fVI_attains",
+        "statement": "∃ (P1 : Fin 4 → ℝ) (P2 : Fin 4 → ℝ) (W : Fin 2 → Fin 4 → Fin 3 → ℝ) (_ : ∀ (k : Fin 2), Arxiv1903_05819.IsChannel (W k)) (_ : ∀ (k : Fin 2) (z : Fin 3), 0 < Arxiv1903_05819.outDist P1 (W k) z) (_ : ∀ (k : Fin 2) (z : Fin 3), 0 < Arxiv1903_05819.outDist P2 (W k) z), True"
       },
       {
         "axioms": [
@@ -513,12 +1344,82 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "Arxiv1903_05819.witness_split_finite",
+        "statement": "∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1 / 1000) (x : Fin 2 → ℝ) (x : Fin 2 → ℝ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.splitExponent",
+          "Arxiv1903_05819.halves"
+        ],
+        "name": "Arxiv1903_05819.sanity_splitExponent_pos",
+        "statement": "ENNReal.ofReal (3379 / 2000) < Arxiv1903_05819.splitExponent (1 / 1000) Arxiv1903_05819.halves Arxiv1903_05819.halves"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "Arxiv1903_05819.witness_compressor_data",
+        "statement": "∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1 / 1000), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "Arxiv1903_05819.InVI"
         ],
         "name": "Arxiv1903_05819.sanity_inVI_neg",
         "statement": "¬Arxiv1903_05819.InVI fun (x x_1 : Fin 2) => 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.probSimplex",
+          "Arxiv1903_05819.constraintVal",
+          "Arxiv1903_05819.halves",
+          "Arxiv1903_05819.compressors"
+        ],
+        "name": "Arxiv1903_05819.witness_feasible_event_mass",
+        "statement": "∃ (Q : Fin 2 → Fin 3 → ℝ) (Qt : Fin 2 → Fin 3 → ℝ) (_ : ∀ (k : Fin 2), Q k ∈ Arxiv1903_05819.probSimplex 3) (_ : ∀ (k : Fin 2), Qt k ∈ Arxiv1903_05819.probSimplex 3) (_ : Arxiv1903_05819.constraintVal 1 Arxiv1903_05819.halves Arxiv1903_05819.halves Arxiv1903_05819.compressors Q Qt ≤ ENNReal.ofReal (1 / 100)), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.probSimplex"
+        ],
+        "name": "Arxiv1903_05819.witness_boundary_bound",
+        "statement": "∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1 / 1000) (a : Fin 2 → ℝ) (b : Fin 2 → ℝ) (_ : a ∈ Arxiv1903_05819.probSimplex 2) (_ : b ∈ Arxiv1903_05819.probSimplex 2) (_ : (∃ (i : Fin 2), a i = 0) ∨ ∃ (i : Fin 2), b i = 0), True"
       },
       {
         "axioms": [
@@ -541,12 +1442,40 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.compressors"
+        ],
+        "name": "Arxiv1903_05819.sanity_compressors_pos",
+        "statement": "Arxiv1903_05819.compressors 0 2 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "Arxiv1903_05819.IsChannel"
         ],
         "name": "Arxiv1903_05819.sanity_isChannel_neg",
         "statement": "¬Arxiv1903_05819.IsChannel fun (x x_1 : Fin 2) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.testLaw"
+        ],
+        "name": "Arxiv1903_05819.sanity_testLaw_pos",
+        "statement": "Arxiv1903_05819.testLaw (1 / 1000) 0 = 499 / 1000"
       },
       {
         "axioms": [
@@ -583,6 +1512,20 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.testLaw"
+        ],
+        "name": "Arxiv1903_05819.sanity_testLaw_neg",
+        "statement": "Arxiv1903_05819.testLaw (1 / 1000) 1 ≠ 499 / 1000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "affirmative",
         "constants": [
           "Arxiv1903_05819.kl"
@@ -597,12 +1540,54 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.trainLaw"
+        ],
+        "name": "Arxiv1903_05819.sanity_trainLaw_pos",
+        "statement": "Arxiv1903_05819.trainLaw (1 / 1000) 1 = 499 / 1000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.halves"
+        ],
+        "name": "Arxiv1903_05819.sanity_halves_neg",
+        "statement": "Arxiv1903_05819.halves 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "Arxiv1903_05819.outDist"
         ],
         "name": "Arxiv1903_05819.sanity_outDist_neg",
         "statement": "Arxiv1903_05819.outDist ![1, 0] (fun (x z : Fin 2) => if x = z then 1 else 0) 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.probSimplex"
+        ],
+        "name": "Arxiv1903_05819.witness_kl_event_tilt",
+        "statement": "∃ (L : ℕ) (Q : Fin L → ℝ) (R : Fin L → ℝ) (_ : Q ∈ Arxiv1903_05819.probSimplex L) (_ : R ∈ Arxiv1903_05819.probSimplex L) (x : Finset (Fin L)) (x : ℝ), True"
       },
       {
         "axioms": [
@@ -639,35 +1624,97 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Arxiv1903_05819.compressors"
+        ],
+        "name": "Arxiv1903_05819.sanity_compressors_neg",
+        "statement": "Arxiv1903_05819.compressors 1 2 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "affirmative",
         "constants": [
           "Arxiv1903_05819.weightedDiv"
         ],
         "name": "Arxiv1903_05819.sanity_weightedDiv_pos",
         "statement": "Arxiv1903_05819.weightedDiv 1 ![1] ![1] (fun (x x_1 z : Fin 1) => if x_1 = z then 1 else 0) (fun (x : Fin (Nat.succ 0)) => ![1]) (fun (x : Fin (Nat.succ 0)) => ![1]) ![1] ![1] = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Arxiv1903_05819.halves"
+        ],
+        "name": "Arxiv1903_05819.sanity_halves_pos",
+        "statement": "Arxiv1903_05819.halves 1 = 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "Arxiv1903_05819.witness_center_bounds",
+        "statement": "∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1 / 1000), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "Arxiv1903_05819.witness_growing_gap",
+        "statement": "∃ (x : ℝ), True"
       }
     ],
     "definition_tests": {
       "affirmative": [
+        "Arxiv1903_05819.sanity_compressors_pos",
         "Arxiv1903_05819.sanity_constraintVal_pos",
         "Arxiv1903_05819.sanity_fVI_pos",
+        "Arxiv1903_05819.sanity_halves_pos",
         "Arxiv1903_05819.sanity_inVI_pos",
         "Arxiv1903_05819.sanity_isChannel_pos",
         "Arxiv1903_05819.sanity_isDeterministic_pos",
         "Arxiv1903_05819.sanity_kl_pos",
         "Arxiv1903_05819.sanity_outDist_pos",
         "Arxiv1903_05819.sanity_probSimplex_pos",
+        "Arxiv1903_05819.sanity_splitExponent_pos",
+        "Arxiv1903_05819.sanity_testLaw_pos",
+        "Arxiv1903_05819.sanity_trainLaw_pos",
         "Arxiv1903_05819.sanity_weightedDiv_pos"
       ],
       "negative": [
+        "Arxiv1903_05819.sanity_compressors_neg",
         "Arxiv1903_05819.sanity_constraintVal_neg",
         "Arxiv1903_05819.sanity_fVI_neg",
+        "Arxiv1903_05819.sanity_halves_neg",
         "Arxiv1903_05819.sanity_inVI_neg",
         "Arxiv1903_05819.sanity_isChannel_neg",
         "Arxiv1903_05819.sanity_isDeterministic_neg",
         "Arxiv1903_05819.sanity_kl_neg",
         "Arxiv1903_05819.sanity_outDist_neg",
         "Arxiv1903_05819.sanity_probSimplex_neg",
+        "Arxiv1903_05819.sanity_splitExponent_neg",
+        "Arxiv1903_05819.sanity_testLaw_neg",
+        "Arxiv1903_05819.sanity_trainLaw_neg",
         "Arxiv1903_05819.sanity_weightedDiv_neg"
       ]
     }

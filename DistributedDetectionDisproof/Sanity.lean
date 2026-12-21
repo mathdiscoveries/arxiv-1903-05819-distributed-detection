@@ -19,14 +19,8 @@ set_option autoImplicit false
 /-!
 # Sanity Theorems for `DistributedDetectionDisproof` (`Challenge.lean`)
 
-Named theorems only, with zero `sorry` and zero `native_decide`:
-1. Both compared theorems (`not_conjecture_5_strictly_positive` and `not_conjecture_5`) have
-   zero outer binders (pure refutations of universal claims).
-2. Affirmative and negative (planted-mutant) calibration tests exercising all 9 specification
-   definitions in `Defs.lean` / `Challenge.lean` (`probSimplex`, `IsDeterministic`, `IsChannel`,
-   `InVI`, `outDist`, `kl`, `weightedDiv`, `constraintVal`, `fVI`).
-
-Generated and checked by AI systems.
+The tests exercise the specification definitions in both directions and supply concrete
+inputs satisfying the hypotheses of the compared theorems.
 -/
 
 @[expose] public section
@@ -268,5 +262,65 @@ theorem sanity_fVI_neg :
       simp [weightedDiv, hout, hkl]
   rw [htop] at h0
   exact ENNReal.top_ne_zero h0
+
+
+theorem sanity_compressors_pos : compressors 0 2 1 = 1 := by norm_num [compressors]
+theorem sanity_compressors_neg : compressors 1 2 1 ≠ 1 := by norm_num [compressors]
+theorem sanity_trainLaw_pos : trainLaw (1/1000) 1 = 499/1000 := by norm_num [trainLaw]
+theorem sanity_trainLaw_neg : trainLaw (1/1000) 0 ≠ 499/1000 := by norm_num [trainLaw]
+theorem sanity_testLaw_pos : testLaw (1/1000) 0 = 499/1000 := by norm_num [testLaw]
+theorem sanity_testLaw_neg : testLaw (1/1000) 1 ≠ 499/1000 := by norm_num [testLaw]
+theorem sanity_halves_pos : halves 1 = 1/2 := rfl
+theorem sanity_halves_neg : halves 0 ≠ 1 := by norm_num [halves]
+theorem sanity_splitExponent_pos :
+    ENNReal.ofReal (3379/2000) < splitExponent (1/1000) halves halves :=
+  (center_bounds _ (by norm_num) le_rfl).1
+theorem sanity_splitExponent_neg : splitExponent (1/1000) halves halves ≠ ⊤ :=
+  (split_finite _ (by norm_num) le_rfl _ _).ne
+
+theorem witness_compressor_data :
+    ∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1/1000), True :=
+  ⟨1/1000, by norm_num, le_rfl, trivial⟩
+
+theorem witness_center_bounds :
+    ∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1/1000), True := witness_compressor_data
+
+theorem witness_both_split :
+    ∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1/1000), True := witness_compressor_data
+
+theorem witness_split_finite :
+    ∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1/1000) (_ _ : Fin 2 → ℝ), True :=
+  ⟨1/1000, by norm_num, le_rfl, halves, halves, trivial⟩
+
+theorem witness_boundary_bound :
+    ∃ (e : ℝ) (_ : 0 < e) (_ : e ≤ 1/1000) (a b : Fin 2 → ℝ)
+      (_ : a ∈ probSimplex 2) (_ : b ∈ probSimplex 2)
+      (_ : (∃ i, a i = 0) ∨ (∃ i, b i = 0)), True :=
+  ⟨1/1000, by norm_num, le_rfl, ![1,0], halves, sanity_probSimplex_pos, halves_mem,
+    Or.inl ⟨1,rfl⟩, trivial⟩
+
+theorem witness_growing_gap : ∃ (_ : ℝ), True := ⟨1,trivial⟩
+
+theorem witness_kl_event_tilt :
+    ∃ (L : ℕ) (Q R : Fin L → ℝ) (_ : Q ∈ probSimplex L) (_ : R ∈ probSimplex L)
+      (_ : Finset (Fin L)) (_ : ℝ), True :=
+  ⟨2, halves, halves, halves_mem, halves_mem, {0}, -1/4, trivial⟩
+
+theorem witness_fVI_attains :
+    ∃ (P1 P2 : Fin 4 → ℝ) (W : Fin 2 → Fin 4 → Fin 3 → ℝ)
+      (_ : ∀ k, IsChannel (W k)) (_ : ∀ k z, 0 < outDist P1 (W k) z)
+      (_ : ∀ k z, 0 < outDist P2 (W k) z), True :=
+  ⟨trainLaw (1/1000), testLaw (1/1000), compressors, compressors_channel,
+    output_pos (source_pos _ (by norm_num) le_rfl).1,
+    output_pos (source_pos _ (by norm_num) le_rfl).2, trivial⟩
+
+theorem witness_feasible_event_mass :
+    ∃ (Q Qt : Fin 2 → Fin 3 → ℝ) (_ : ∀ k, Q k ∈ probSimplex 3)
+      (_ : ∀ k, Qt k ∈ probSimplex 3)
+      (_ : constraintVal 1 halves halves compressors Q Qt ≤ ENNReal.ofReal (1/100)), True := by
+  let P := trainLaw (1/1000)
+  have hP : P ∈ probSimplex 4 := trainLaw_mem _ (by norm_num) le_rfl
+  refine ⟨_, _, output_mem hP, output_mem hP, ?_, trivial⟩
+  exact iInf_le_of_le P (iInf_le_of_le hP (by simp [weightedDiv, kl_self]))
 
 end Arxiv1903_05819

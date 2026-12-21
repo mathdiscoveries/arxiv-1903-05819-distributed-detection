@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.ENNReal.Real
+public import Mathlib.Data.Fin.VecNotation
 
 set_option autoImplicit false
 
@@ -76,5 +77,23 @@ noncomputable def fVI {K M L : ℕ} (α lam : ℝ) (P1 P2 : Fin M → ℝ)
     (_ : ∀ k, Q k ∈ probSimplex L) (_ : ∀ k, Qt k ∈ probSimplex L)
     (_ : constraintVal α a b W Q Qt ≤ ENNReal.ofReal lam),
     weightedDiv α a b W Q Qt P2 P1
+
+
+/-- Two onto compressors on four input letters, represented as channels. -/
+def compressors (k : Fin 2) (x : Fin 4) (z : Fin 3) : ℝ :=
+  if (![![0,0,1,2], ![0,1,2,2]] : Fin 2 → Fin 4 → Fin 3) k x = z then 1 else 0
+
+/-- First training source. -/
+noncomputable def trainLaw (e : ℝ) : Fin 4 → ℝ := ![e, 1/2-e, e, 1/2-e]
+
+/-- Test source under the alternative. -/
+noncomputable def testLaw (e : ℝ) : Fin 4 → ℝ := ![1/2-e, e, 1/2-e, e]
+
+/-- Equal allocation to the two compressors. -/
+noncomputable def halves : Fin 2 → ℝ := fun _ => 1/2
+
+/-- Equation (25) for the four-letter family, with V the first compressor. -/
+noncomputable def splitExponent (e : ℝ) (a b : Fin 2 → ℝ) : ENNReal :=
+  fVI 1 (1/100) (trainLaw e) (testLaw e) compressors a b
 
 end Arxiv1903_05819

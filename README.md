@@ -1,27 +1,16 @@
-# `DistributedDetectionDisproof` (Lean 4 Formalization)
+# When Both Sequences Must Split in Distributed Detection
 
-Pure-kernel Lean `v4.35.0` + Mathlib `v4.35.0` formalization refuting Conjecture 5 of Haiyun He, Lin Zhou, and Vincent Y. F. Tan (*Distributed Detection with Empirically Observed Statistics*, `arXiv:1903.05819v3`, Sec. II-E1; IEEE TIT 66(7), 2020, p. 4354, statement parity verified verbatim).
+For the simplified exponent of He, Zhou and Tan, two deterministic maps force *every* maximizing pair to use both channels for both the test sequence and the first training sequence. The second training sequence uses the first map throughout. A separate instance has strictly positive stochastic local channels.
 
-## Compared Theorems (2 of 2)
+## Compared theorems
 
-Both compared declarations listed in `comparator.json` are proved unconditionally in `Solution.lean` and `DistributedDetectionDisproof/Disproof.lean` with zero `sorry` in `Solution.lean` and the proved library, zero `native_decide`, zero external Lean barriers, and standard Lean axioms `{propext, Classical.choice, Quot.sound}` only (after submission, Palomar Comparator verifies `Solution.lean` against `Challenge.lean`, which intentionally holds `sorry` placeholders):
+All 11 of 11 declarations in [comparator.json](comparator.json) have pure-kernel proofs. [Challenge.lean](Challenge.lean) gives the specifications with intentional placeholders. [Solution.lean](Solution.lean) imports the proved library. The solution and its dependencies use no placeholders or native evaluation.
 
-1. `Arxiv1903_05819.not_conjecture_5_strictly_positive` — existential refutation proving there exists a strictly positive interior counterexample (`V ∈ 𝒱_I`, `α, λ > 0`, all entries of `P1, P2, W_k` strictly positive) on which no deterministic pair maximizes `fVI`; proved inside `Disproof.lean` via the explicit witness at `K = 2`, `M = L = 3`, `V = I_3`, `α = 1`, `λ = 1/64`, `ε = exp(-260)` where all four deterministic pairs satisfy `fVI ≤ 2` while `a' = (1, 0)`, `b' = (1/2, 1/2)` satisfies `fVI ≥ 8`.
-2. `Arxiv1903_05819.not_conjecture_5` — negation of the same existence statement on the larger domain of arbitrary channels `W_k` and `α, λ ≥ 0` (derived directly from `not_conjecture_5_strictly_positive`).
+- C1 and C2 refute existence of a deterministic maximizing pair by the strictly positive example. The split on the first training sequence gives at least 8 and all four corners give at most 2.
+- C3 through C8 give the four-letter data and the estimates for every positive ε at most 1/1000. Each omitted row leaves one input whose point mass has low cost on every active row.
+- C9 proves attainment. C10 excludes every boundary point. C11 proves that the advantage of the equal split over the boundary grows without bound as ε tends to zero.
 
-Conjecture 5 says that the maximizing vectors are deterministic for all `α, λ ∈ ℝ_+`. Both theorems refute the claim that every instance has a deterministic maximizing pair `(a, b)`. The first takes `ℝ_+` as `α, λ > 0`, the second as `α, λ ≥ 0`.
-
-## Package Layout
-
-- `Challenge.lean` — standalone statement-first Palomar specification (all 9 pure term-mode definitions for Eqn. (25) and Conjecture 5 of He, Zhou, and Tan, `arXiv:1903.05819v3`, plus both compared theorem signatures with intentional Palomar Comparator `sorry` placeholders).
-- `Solution.lean` — Palomar Comparator solution module re-exporting `DistributedDetectionDisproof`.
-- `DistributedDetectionDisproof.lean` — root library barrel (`Defs` + `Disproof`).
-- `DistributedDetectionDisproof/Defs.lean` — 9 pure term-mode specification definitions (`probSimplex`, `IsDeterministic`, `IsChannel`, `InVI`, `outDist`, `kl`, `weightedDiv`, `constraintVal`, `fVI`), identical to `Challenge.lean`.
-- `DistributedDetectionDisproof/Disproof.lean` — complete pure-kernel strictly positive counterexample proof refuting Conjecture 5 (`arXiv:1903.05819v3`, Sec. II-E1) with explicit minimal Mathlib imports.
-- `DistributedDetectionDisproof/Verify.lean` — `#print axioms` audit covering all 2 public proved theorems.
-- `DistributedDetectionDisproof/Sanity.lean` — 18 affirmative and negative definition calibration tests exercising all 9 specification definitions.
-- `DistributedDetectionDisproof/BARRIERS.md` — external Lean barrier log (`0` barriers).
-- Companion write-up and archive: <https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection>.
+The [axiom audit](DistributedDetectionDisproof/Verify.lean) covers 25 declarations using only the standard axioms. [Sanity.lean](DistributedDetectionDisproof/Sanity.lean) checks 28 examples and counterexamples across 14 definitions. The numerical grid in the paper illustrates the separate stochastic example and provides no proof of optimality.
 
 ## Build & Verification
 

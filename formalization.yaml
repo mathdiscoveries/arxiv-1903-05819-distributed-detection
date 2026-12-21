@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "A Strictly Positive Counterexample to Conjecture 5 on Distributed Detection with Empirically Observed Statistics"
-  description: "Pure-kernel Lean 4.35 + Mathlib formalization refuting Conjecture 5 of Haiyun He, Lin Zhou, and Vincent Y. F. Tan (arXiv:1903.05819v3) for general stochastic local channels. Both compared theorems are proved (zero sorry in the proved library, zero native_decide, standard axioms only). For binary distributed detection with K local channels and a second training sequence pre-processed by a channel V in V_I, the refuted claim is that every instance has a deterministic pair (a, b) of test/training proportions maximizing the type-II exponent f_alpha(a, b, lambda) (Eqn. (25)). One theorem refutes it over alpha, lambda > 0 with strictly positive distributions and channels, the other over alpha, lambda >= 0. At K = 2, M = L = 3, V = I_3, alpha = 1, lambda = 1/64, and epsilon = exp(-260), a strictly positive instance has f_alpha <= 2 at all four deterministic corners and f_alpha >= 8 at a = (1, 0), b = (1/2, 1/2). The case where every local channel is a deterministic 0/1 compressor is not settled here. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection"
+  name: "When Both Sequences Must Split in Distributed Detection"
+  description: "For the exponent in Eq. (25) of He, Zhou and Tan, two deterministic compressors on four inputs force every maximizing allocation to split both the test and the first training sequence. With training ratio 1, type-I threshold 1/100 and smallest source mass 0 < ε ≤ 1/1000, a maximum exists, all values are finite and the equal split exceeds 3379/2000. Every boundary allocation gives less than 7/5. The advantage grows without bound as ε tends to zero. A separate example refutes Conjecture 5 with strictly positive local channels. Lean 4.35 proves 4 of 4 main results and 7 supporting statements, covering 11 of 11 compared statements with standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["94A17", "62B10", "62F05"]
 
 sources:
-  - title: "A Strictly Positive Counterexample to Conjecture 5 on Distributed Detection with Empirically Observed Statistics"
+  - title: "When Both Sequences Must Split in Distributed Detection"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection"
@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/arxiv-1903-05819-distributed-detection"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research finding. Both compared refutation theorems (2 of 2 claims, zero external Lean barriers) are proved unconditionally in pure-kernel Lean 4.35. No prior refutation was found in the searches logged; Haiyun He's 2022 NUS Ph.D. thesis was available only in a 24-page ProQuest preview and was not read in full. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research finding. Pure-kernel Lean 4.35 proves 4 of 4 main results and 7 supporting statements with zero external Lean barriers. No prior refutation was found in the searches logged; Haiyun He's 2022 NUS Ph.D. thesis was available only in a 24-page ProQuest preview and was not read in full. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Distributed Detection with Empirically Observed Statistics"
     authors:
       - "Haiyun He"
@@ -155,7 +155,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4.35 + Mathlib formalization refuting Conjecture 5 of He, Zhou, and Tan (arXiv:1903.05819v3) via an explicit strictly positive interior counterexample at K = 2, M = L = 3, V = I_3, alpha = 1, lambda = 1/64, epsilon = exp(-260), proving both compared theorems in comparator.json (zero external Lean barriers; DistributedDetectionDisproof/Verify.lean checks axioms on both public proved theorems; DistributedDetectionDisproof/Sanity.lean provides 18 affirmative and negative calibration tests covering all 9 specification definitions; Solution.lean and the proved library use zero sorry, zero native_decide, and standard axioms {propext, Classical.choice, Quot.sound} only, while Challenge.lean holds the 2 intentional Palomar Comparator sorry placeholders)."
+  scope: "Lean 4.35 and Mathlib. The 11 of 11 compared statements include 4 of 4 main results and 7 supporting statements. There are no external Lean barriers. Verify.lean checks 25 declarations and Sanity.lean supplies 28 positive and negative tests covering 14 definitions. Zero sorry in Solution.lean and the proved library, zero native_decide. Challenge.lean has 11 intentional comparator placeholders."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -169,19 +169,19 @@ automation:
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "cloud build VM"
+        hardware: "Original cloud build and local revision build"
       prompting_notes: "Statement-first pure-kernel Lean 4.35 + Mathlib formalization; raw prompt transcripts and session logs are not archived in this repository."
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: the human author handled problem selection, workflow operation, and release curation without manually authoring or refereeing the proofs; AI systems handled counterexample discovery, Lean 4 formalization, and automated statement-fidelity checking documented in DistributedDetectionDisproof/fidelity.json, while the Lean 4.35.0 kernel (via lake build and DistributedDetectionDisproof/Verify.lean) performed mechanical proof checking (with Palomar Comparator verification running after submission). Raw prompt and session transcripts are unrecorded in this archive. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the mathematical content of Eqn. (25) and Conjecture 5: Eqn. (25) defines the exponent f_alpha(a, b, lambda) matched verbatim by fVI, whereas Eqn. (26) defines the simplified test gamma_{V_I}. The source says that the maximizing vectors are deterministic for all alpha, lambda in R_+; the theorems address the reading that at least one maximizing pair is deterministic. R_+ is covered both as alpha, lambda > 0 (not_conjecture_5_strictly_positive) and as alpha, lambda >= 0 (not_conjecture_5). Whether Conjecture 5 fails when all channels W_k are restricted to deterministic 0/1 compressor matrices is not settled by this stochastic-channel witness. Both compared theorems are proved unconditionally in pure-kernel Lean 4.35 with zero external Lean barriers."
+  divergences: "Eq. (25) is written with infima over finite-dimensional probability simplexes. The paper explains why these give the stated minima. The strictly positive stochastic example refutes existence of a deterministic maximizing pair. The four-letter family uses deterministic maps with zeros and excludes even a single unsplit sequence. The equal split is a competitor. Its optimality is open."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "An automated statement-fidelity assessment examines both compared formal theorem statements, all 9 project-local specification definitions in Challenge.lean, and the Sanity.lean tests (18 affirmative and negative calibration tests covering all 9 definitions), mapping and comparing the formal statements against arXiv:1903.05819v3 in DistributedDetectionDisproof/fidelity.json. Mechanically, the Lean 4.35.0 kernel (lake build and DistributedDetectionDisproof/Verify.lean covering both public proved theorems) verifies zero sorry in Solution.lean and the proved library, zero native_decide, and standard axioms only. Mechanical Palomar Comparator verification and automated editorial review run in the Palomar submission pipeline after submission. No human mathematician has yet refereed the proof."
+  notes: "Independent automated review compared 11 statements and 14 definitions with the mathematical model and checked the argument order and extended-real conventions. The kernel checks are recorded in DistributedDetectionDisproof/receipt.json. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "Arxiv1903_05819"
@@ -190,3 +190,21 @@ alignment:
       informal: "Existential refutation proving there exists a strictly positive interior counterexample to Conjecture 5 of He, Zhou, and Tan (arXiv:1903.05819v3) for general stochastic channels with V in V_I and alpha, lambda > 0 on which no deterministic pair maximizes fVI; proved internally in Disproof.lean via the explicit witness at K = 2, M = L = 3, V = I_3, alpha = 1, lambda = 1/64, epsilon = exp(-260) (where deterministic pairs satisfy fVI <= 2 and a' = (1, 0), b' = (1/2, 1/2) satisfies fVI >= 8)."
     - name: "not_conjecture_5"
       informal: "Immediate corollary on the larger domain alpha, lambda >= 0 with arbitrary channels W_k: negation of the statement that at least one deterministic pair always maximizes fVI (Conjecture 5 of He, Zhou, and Tan, arXiv:1903.05819v3, with R_+ read as including 0)."
+    - name: "compressor_data"
+      informal: "For every 0 < ε ≤ 1/1000 both sources are strictly positive probability laws, the half split is a probability vector, and both deterministic maps belong to V_I."
+    - name: "kl_event_tilt"
+      informal: "For probability laws Q and R on any finite alphabet, event E and real t, D(Q || R) ≥ t Q(E) − (exp(t) − 1) R(E), including singular R."
+    - name: "feasible_event_mass"
+      informal: "At a feasible equal split, take the test masses at outputs 2 and 1 and the training masses at outputs 1 and 0, each pair in channel order. Half the sum of these four masses is at least 159/400."
+    - name: "center_bounds"
+      informal: "For 0 < ε ≤ 1/1000 the half split has exponent strictly above 3379/2000 and at least (159/400) log(1/ε) − 2(1−ε)."
+    - name: "boundary_bound"
+      informal: "For 0 < ε ≤ 1/1000, if either allocation has a zero entry the exponent is at most 2 log(1000/499), strictly below 7/5."
+    - name: "split_finite"
+      informal: "For 0 < ε ≤ 1/1000 the four-letter exponent is finite, even with arbitrary real vectors in the weight slots under the positive-part convention."
+    - name: "fVI_attains"
+      informal: "At α = 1 and λ = 1/100, for any two channels from four letters to three, the exponent attains its maximum over both allocation simplexes if all true output coordinates are positive. Only positivity of the induced vectors is required of the two real input vectors."
+    - name: "both_split"
+      informal: "For every 0 < ε ≤ 1/1000 a maximum exists for the deterministic compressors and every maximizing pair assigns strictly positive mass to each compressor on each sequence."
+    - name: "growing_gap"
+      informal: "For every real B there exists 0 < δ ≤ 1/1000 such that whenever 0 < ε ≤ δ the finite center exponent minus the finite exponent at any boundary allocation exceeds B."

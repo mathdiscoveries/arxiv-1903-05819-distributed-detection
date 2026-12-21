@@ -19,6 +19,18 @@
       "value": "fun {n : ℕ} (v : Fin n → ℝ) => ∃ (j : Fin n), v j = 1"
     },
     {
+      "equations": [
+        {
+          "name": "Arxiv1903_05819.compressors.eq_1",
+          "statement": "∀ (k : Fin 2) (x : Fin 4) (z : Fin 3), Arxiv1903_05819.compressors k x z = if ![![0, 0, 1, 2], ![0, 1, 2, 2]] k x = z then 1 else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv1903_05819.compressors",
+      "type": "Fin 2 → Fin 4 → Fin 3 → ℝ",
+      "value": "fun (k : Fin 2) (x : Fin 4) (z : Fin 3) => if ![![0, 0, 1, 2], ![0, 1, 2, 2]] k x = z then 1 else 0"
+    },
+    {
       "kind": "def",
       "name": "Arxiv1903_05819.constraintVal",
       "type": "{K M L : ℕ} →\n  ℝ → (Fin K → ℝ) → (Fin K → ℝ) → (Fin K → Fin M → Fin L → ℝ) → (Fin K → Fin L → ℝ) → (Fin K → Fin L → ℝ) → ENNReal",
@@ -29,6 +41,12 @@
       "name": "Arxiv1903_05819.fVI",
       "type": "{K M L : ℕ} → ℝ → ℝ → (Fin M → ℝ) → (Fin M → ℝ) → (Fin K → Fin M → Fin L → ℝ) → (Fin K → ℝ) → (Fin K → ℝ) → ENNReal",
       "value": "fun {K M L : ℕ} (α lam : ℝ) (P1 P2 : Fin M → ℝ) (W : Fin K → Fin M → Fin L → ℝ) (a b : Fin K → ℝ) =>\n  ⨅ (Q : Fin K → Fin L → ℝ),\n    ⨅ (Qt : Fin K → Fin L → ℝ),\n      ⨅ (_ : ∀ (k : Fin K), Q k ∈ Arxiv1903_05819.probSimplex L),\n        ⨅ (_ : ∀ (k : Fin K), Qt k ∈ Arxiv1903_05819.probSimplex L),\n          ⨅ (_ : Arxiv1903_05819.constraintVal α a b W Q Qt ≤ ENNReal.ofReal lam),\n            Arxiv1903_05819.weightedDiv α a b W Q Qt P2 P1"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.halves",
+      "type": "Fin 2 → ℝ",
+      "value": "fun (x : Fin 2) => 1 / 2"
     },
     {
       "kind": "def",
@@ -49,6 +67,36 @@
       "value": "fun (n : ℕ) => {p : Fin n → ℝ | (∀ (i : Fin n), 0 ≤ p i) ∧ ∑ i : Fin n, p i = 1}"
     },
     {
+      "equations": [
+        {
+          "name": "Arxiv1903_05819.splitExponent.eq_1",
+          "statement": "∀ (e : ℝ) (a b : Fin 2 → ℝ), Arxiv1903_05819.splitExponent e a b = Arxiv1903_05819.fVI 1 (1 / 100) (Arxiv1903_05819.trainLaw e) (Arxiv1903_05819.testLaw e) Arxiv1903_05819.compressors a b"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv1903_05819.splitExponent",
+      "type": "ℝ → (Fin 2 → ℝ) → (Fin 2 → ℝ) → ENNReal",
+      "value": "fun (e : ℝ) (a b : Fin 2 → ℝ) =>\n  Arxiv1903_05819.fVI 1 (1 / 100) (Arxiv1903_05819.trainLaw e) (Arxiv1903_05819.testLaw e) Arxiv1903_05819.compressors a\n    b"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv1903_05819.testLaw",
+      "type": "ℝ → Fin 4 → ℝ",
+      "value": "fun (e : ℝ) => ![1 / 2 - e, e, 1 / 2 - e, e]"
+    },
+    {
+      "equations": [
+        {
+          "name": "Arxiv1903_05819.trainLaw.eq_1",
+          "statement": "∀ (e : ℝ), Arxiv1903_05819.trainLaw e = ![e, 1 / 2 - e, e, 1 / 2 - e]"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv1903_05819.trainLaw",
+      "type": "ℝ → Fin 4 → ℝ",
+      "value": "fun (e : ℝ) => ![e, 1 / 2 - e, e, 1 / 2 - e]"
+    },
+    {
       "kind": "def",
       "name": "Arxiv1903_05819.weightedDiv",
       "type": "{K M L : ℕ} →\n  ℝ →\n    (Fin K → ℝ) →\n      (Fin K → ℝ) →\n        (Fin K → Fin M → Fin L → ℝ) → (Fin K → Fin L → ℝ) → (Fin K → Fin L → ℝ) → (Fin M → ℝ) → (Fin M → ℝ) → ENNReal",
@@ -56,6 +104,52 @@
     }
   ],
   "footguns": [
+    {
+      "declaration": "Arxiv1903_05819.both_split",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv1903_05819.boundary_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv1903_05819.boundary_bound",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv1903_05819.center_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv1903_05819.center_bounds",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv1903_05819.compressor_data",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
     {
       "declaration": "Arxiv1903_05819.constraintVal",
       "details": [
@@ -71,6 +165,45 @@
       "kind": "junk_value_api"
     },
     {
+      "declaration": "Arxiv1903_05819.fVI_attains",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv1903_05819.feasible_event_mass",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv1903_05819.growing_gap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv1903_05819.growing_gap",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv1903_05819.halves",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
       "declaration": "Arxiv1903_05819.kl",
       "details": [
         "HDiv.hDiv",
@@ -84,12 +217,84 @@
         "Real.log"
       ],
       "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv1903_05819.splitExponent",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv1903_05819.split_finite",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv1903_05819.testLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv1903_05819.trainLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
     }
   ],
   "kind": "fidelity-packet",
   "schema_version": 1,
   "spec_module": "Challenge",
   "theorems": [
+    {
+      "name": "Arxiv1903_05819.both_split",
+      "statement": "∀ (e : ℝ), 0 < e → e ≤ 1 / 1000 → (∃ (a : Fin 2 → ℝ) (b : Fin 2 → ℝ), a ∈ Arxiv1903_05819.probSimplex 2 ∧ b ∈ Arxiv1903_05819.probSimplex 2 ∧ ∀ (c d : Fin 2 → ℝ), c ∈ Arxiv1903_05819.probSimplex 2 → d ∈ Arxiv1903_05819.probSimplex 2 → Arxiv1903_05819.splitExponent e c d ≤ Arxiv1903_05819.splitExponent e a b) ∧ ∀ (a b : Fin 2 → ℝ), a ∈ Arxiv1903_05819.probSimplex 2 → b ∈ Arxiv1903_05819.probSimplex 2 → (∀ (c d : Fin 2 → ℝ), c ∈ Arxiv1903_05819.probSimplex 2 → d ∈ Arxiv1903_05819.probSimplex 2 → Arxiv1903_05819.splitExponent e c d ≤ Arxiv1903_05819.splitExponent e a b) → (∀ (k : Fin 2), 0 < a k) ∧ ∀ (k : Fin 2), 0 < b k",
+      "statement_sha256": "2750e5c526e8f37b21416aee05fdc6233a5049bb803241282ce8d0012caaf4cc"
+    },
+    {
+      "name": "Arxiv1903_05819.boundary_bound",
+      "statement": "∀ (e : ℝ), 0 < e → e ≤ 1 / 1000 → ∀ (a b : Fin 2 → ℝ), a ∈ Arxiv1903_05819.probSimplex 2 → b ∈ Arxiv1903_05819.probSimplex 2 → ((∃ (i : Fin 2), a i = 0) ∨ ∃ (i : Fin 2), b i = 0) → Arxiv1903_05819.splitExponent e a b ≤ ENNReal.ofReal (2 * Real.log (1000 / 499)) ∧ 2 * Real.log (1000 / 499) < 7 / 5",
+      "statement_sha256": "4958b09c8bf4c2bcf603642351d1219fe760678a53e8fb2dd7fa21e8efce3de8"
+    },
+    {
+      "name": "Arxiv1903_05819.center_bounds",
+      "statement": "∀ (e : ℝ), 0 < e → e ≤ 1 / 1000 → ENNReal.ofReal (3379 / 2000) < Arxiv1903_05819.splitExponent e Arxiv1903_05819.halves Arxiv1903_05819.halves ∧ ENNReal.ofReal (159 / 400 * Real.log (1 / e) - 2 * (1 - e)) ≤ Arxiv1903_05819.splitExponent e Arxiv1903_05819.halves Arxiv1903_05819.halves",
+      "statement_sha256": "7e322c854619a673795b1e73eeaf5ec9595667046cc8989cd451cca7339d5b78"
+    },
+    {
+      "name": "Arxiv1903_05819.compressor_data",
+      "statement": "∀ (e : ℝ), 0 < e → e ≤ 1 / 1000 → Arxiv1903_05819.trainLaw e ∈ Arxiv1903_05819.probSimplex 4 ∧ Arxiv1903_05819.testLaw e ∈ Arxiv1903_05819.probSimplex 4 ∧ (∀ (x : Fin 4), 0 < Arxiv1903_05819.trainLaw e x) ∧ (∀ (x : Fin 4), 0 < Arxiv1903_05819.testLaw e x) ∧ Arxiv1903_05819.halves ∈ Arxiv1903_05819.probSimplex 2 ∧ ∀ (k : Fin 2), Arxiv1903_05819.InVI (Arxiv1903_05819.compressors k) ∧ ∀ (x : Fin 4), Arxiv1903_05819.IsDeterministic (Arxiv1903_05819.compressors k x)",
+      "statement_sha256": "85bb1ba91f630042080b2e6a2e58d0b377e6bb47c7d079ae2037de2c10bdd4c4"
+    },
+    {
+      "name": "Arxiv1903_05819.fVI_attains",
+      "statement": "∀ {P1 P2 : Fin 4 → ℝ} {W : Fin 2 → Fin 4 → Fin 3 → ℝ}, (∀ (k : Fin 2), Arxiv1903_05819.IsChannel (W k)) → (∀ (k : Fin 2) (z : Fin 3), 0 < Arxiv1903_05819.outDist P1 (W k) z) → (∀ (k : Fin 2) (z : Fin 3), 0 < Arxiv1903_05819.outDist P2 (W k) z) → ∃ (a : Fin 2 → ℝ) (b : Fin 2 → ℝ), a ∈ Arxiv1903_05819.probSimplex 2 ∧ b ∈ Arxiv1903_05819.probSimplex 2 ∧ ∀ (c d : Fin 2 → ℝ), c ∈ Arxiv1903_05819.probSimplex 2 → d ∈ Arxiv1903_05819.probSimplex 2 → Arxiv1903_05819.fVI 1 (1 / 100) P1 P2 W c d ≤ Arxiv1903_05819.fVI 1 (1 / 100) P1 P2 W a b",
+      "statement_sha256": "2e53fbd1c8db521579e7f6c4f069ce1636cd6fe2147b7a2b6366b7ff889f9541"
+    },
+    {
+      "name": "Arxiv1903_05819.feasible_event_mass",
+      "statement": "∀ (Q Qt : Fin 2 → Fin 3 → ℝ), (∀ (k : Fin 2), Q k ∈ Arxiv1903_05819.probSimplex 3) → (∀ (k : Fin 2), Qt k ∈ Arxiv1903_05819.probSimplex 3) → Arxiv1903_05819.constraintVal 1 Arxiv1903_05819.halves Arxiv1903_05819.halves Arxiv1903_05819.compressors Q Qt ≤ ENNReal.ofReal (1 / 100) → 159 / 400 ≤ (Q 0 2 + Q 1 1 + Qt 0 1 + Qt 1 0) / 2",
+      "statement_sha256": "69eb38ab9c9ec52b858b6deba3c6fac4805d5a09ee98aacb40d40ded94a1d481"
+    },
+    {
+      "name": "Arxiv1903_05819.growing_gap",
+      "statement": "∀ (B : ℝ), ∃ (δ : ℝ), 0 < δ ∧ δ ≤ 1 / 1000 ∧ ∀ (e : ℝ), 0 < e → e ≤ δ → ∀ (a b : Fin 2 → ℝ), a ∈ Arxiv1903_05819.probSimplex 2 → b ∈ Arxiv1903_05819.probSimplex 2 → ((∃ (i : Fin 2), a i = 0) ∨ ∃ (i : Fin 2), b i = 0) → B < (Arxiv1903_05819.splitExponent e Arxiv1903_05819.halves Arxiv1903_05819.halves).toReal - (Arxiv1903_05819.splitExponent e a b).toReal",
+      "statement_sha256": "9b8b64c81654d18e333f28966c5e086105efae1d646439fa0638c663268f249a"
+    },
+    {
+      "name": "Arxiv1903_05819.kl_event_tilt",
+      "statement": "∀ {L : ℕ} {Q R : Fin L → ℝ}, Q ∈ Arxiv1903_05819.probSimplex L → R ∈ Arxiv1903_05819.probSimplex L → ∀ (E : Finset (Fin L)) (t : ℝ), ENNReal.ofReal (t * ∑ z ∈ E, Q z - (Real.exp t - 1) * ∑ z ∈ E, R z) ≤ Arxiv1903_05819.kl Q R",
+      "statement_sha256": "7e3fbeff5a5c97b213c17271a14b046a41347c4ef8a5d91940437e544cd78736"
+    },
     {
       "name": "Arxiv1903_05819.not_conjecture_5",
       "statement": "¬∀ (K M L : ℕ), 0 < K → ∀ (W : Fin K → Fin M → Fin L → ℝ), (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) → ∀ (V : Fin M → Fin L → ℝ), Arxiv1903_05819.InVI V → ∀ (P1 P2 : Fin M → ℝ), P1 ∈ Arxiv1903_05819.probSimplex M → P2 ∈ Arxiv1903_05819.probSimplex M → ∀ (α lam : ℝ), 0 ≤ α → 0 ≤ lam → ∃ (a : Fin K → ℝ) (b : Fin K → ℝ), a ∈ Arxiv1903_05819.probSimplex K ∧ b ∈ Arxiv1903_05819.probSimplex K ∧ Arxiv1903_05819.IsDeterministic a ∧ Arxiv1903_05819.IsDeterministic b ∧ ∀ (a' b' : Fin K → ℝ), a' ∈ Arxiv1903_05819.probSimplex K → b' ∈ Arxiv1903_05819.probSimplex K → Arxiv1903_05819.fVI α lam P1 P2 W a' b' ≤ Arxiv1903_05819.fVI α lam P1 P2 W a b",
@@ -99,6 +304,11 @@
       "name": "Arxiv1903_05819.not_conjecture_5_strictly_positive",
       "statement": "¬∀ (K M L : ℕ), 0 < K → ∀ (W : Fin K → Fin M → Fin L → ℝ), (∀ (k : Fin K), Arxiv1903_05819.IsChannel (W k)) → (∀ (k : Fin K) (x : Fin M) (z : Fin L), 0 < W k x z) → ∀ (V : Fin M → Fin L → ℝ), Arxiv1903_05819.InVI V → ∀ (P1 P2 : Fin M → ℝ), P1 ∈ Arxiv1903_05819.probSimplex M → P2 ∈ Arxiv1903_05819.probSimplex M → (∀ (x : Fin M), 0 < P1 x) → (∀ (x : Fin M), 0 < P2 x) → ∀ (α lam : ℝ), 0 < α → 0 < lam → ∃ (a : Fin K → ℝ) (b : Fin K → ℝ), a ∈ Arxiv1903_05819.probSimplex K ∧ b ∈ Arxiv1903_05819.probSimplex K ∧ Arxiv1903_05819.IsDeterministic a ∧ Arxiv1903_05819.IsDeterministic b ∧ ∀ (a' b' : Fin K → ℝ), a' ∈ Arxiv1903_05819.probSimplex K → b' ∈ Arxiv1903_05819.probSimplex K → Arxiv1903_05819.fVI α lam P1 P2 W a' b' ≤ Arxiv1903_05819.fVI α lam P1 P2 W a b",
       "statement_sha256": "ce8bfabb45b95b5b6d551a612c63f06f7b26c25063b5b423ef5f53b16fca6e86"
+    },
+    {
+      "name": "Arxiv1903_05819.split_finite",
+      "statement": "∀ (e : ℝ), 0 < e → e ≤ 1 / 1000 → ∀ (a b : Fin 2 → ℝ), Arxiv1903_05819.splitExponent e a b < ⊤",
+      "statement_sha256": "74a7e0e3f8e3671f6b3d0f7c6dc4d4bd01e564337f9eca0c479d16d8a75a78fc"
     }
   ]
 }

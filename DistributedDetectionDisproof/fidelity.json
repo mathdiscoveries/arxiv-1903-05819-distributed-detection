@@ -3,7 +3,7 @@
   "discipline": "info-coding",
   "spec_module": "Challenge",
   "target": "DistributedDetectionDisproof",
-  "sources_sha256": "33bb24fa8074d049483214dd11e8ed2d7446b755222337118741fe3cc2700a50",
+  "sources_sha256": "c8ac3ca89a7341224de937483053aa0a5135607487e30f0178f8fbba3f02e73b",
   "claims": [
     {
       "claim_id": "C1",
@@ -26,120 +26,434 @@
       "lean_statement_sha256": "f3e7fa15b3b8bd4d09bd2c52969e33c14ea07321838178630b57dd9228e43d19",
       "witness_coverage": "inapplicable",
       "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every 0 < ε ≤ 1/1000 both sources are strictly positive probability laws, the half split is a probability vector, and both deterministic maps belong to V_I.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.compressor_data",
+      "lean_statement_sha256": "85bb1ba91f630042080b2e6a2e58d0b377e6bb47c7d079ae2037de2c10bdd4c4",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv1903_05819.witness_compressor_data"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For probability laws Q and R on any finite alphabet, event E and real t, D(Q || R) ≥ t Q(E) − (exp(t) − 1) R(E), including singular R.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.kl_event_tilt",
+      "lean_statement_sha256": "7e3fbeff5a5c97b213c17271a14b046a41347c4ef8a5d91940437e544cd78736",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv1903_05819.witness_kl_event_tilt"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "Feasibility under the half split forces (Q₀(2) + Q₁(1) + Q̃₀(1) + Q̃₁(0))/2 ≥ 159/400.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.feasible_event_mass",
+      "lean_statement_sha256": "69eb38ab9c9ec52b858b6deba3c6fac4805d5a09ee98aacb40d40ded94a1d481",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv1903_05819.witness_feasible_event_mass"
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "For 0 < ε ≤ 1/1000 the half split has exponent strictly above 3379/2000 and at least (159/400) log(1/ε) − 2(1−ε).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.center_bounds",
+      "lean_statement_sha256": "7e322c854619a673795b1e73eeaf5ec9595667046cc8989cd451cca7339d5b78",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv1903_05819.witness_center_bounds"
+    },
+    {
+      "claim_id": "C7",
+      "informal_statement": "For 0 < ε ≤ 1/1000, if either allocation has a zero entry the exponent is at most 2 log(1000/499), strictly below 7/5.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.boundary_bound",
+      "lean_statement_sha256": "4958b09c8bf4c2bcf603642351d1219fe760678a53e8fb2dd7fa21e8efce3de8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv1903_05819.witness_boundary_bound"
+    },
+    {
+      "claim_id": "C8",
+      "informal_statement": "For 0 < ε ≤ 1/1000 the four-letter exponent is finite, even with arbitrary real vectors in the weight slots under the positive-part convention.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.split_finite",
+      "lean_statement_sha256": "74a7e0e3f8e3671f6b3d0f7c6dc4d4bd01e564337f9eca0c479d16d8a75a78fc",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv1903_05819.witness_split_finite"
+    },
+    {
+      "claim_id": "C9",
+      "informal_statement": "At α = 1 and λ = 1/100, for any two channels from four letters to three, the exponent attains its maximum over both allocation simplexes if all true output coordinates are positive. Only positivity of the induced vectors is required of the two real input vectors.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.fVI_attains",
+      "lean_statement_sha256": "2e53fbd1c8db521579e7f6c4f069ce1636cd6fe2147b7a2b6366b7ff889f9541",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv1903_05819.witness_fVI_attains"
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "For every 0 < ε ≤ 1/1000 a maximum exists for the deterministic compressors and every maximizing pair assigns strictly positive mass to each compressor on each sequence.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.both_split",
+      "lean_statement_sha256": "2750e5c526e8f37b21416aee05fdc6233a5049bb803241282ce8d0012caaf4cc",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "Arxiv1903_05819.witness_both_split"
+    },
+    {
+      "claim_id": "C11",
+      "informal_statement": "For every real B there exists 0 < δ ≤ 1/1000 such that whenever 0 < ε ≤ δ the finite center exponent minus the finite exponent at any boundary allocation exceeds B.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "Arxiv1903_05819.growing_gap",
+      "lean_statement_sha256": "9b8b64c81654d18e333f28966c5e086105efae1d646439fa0638c663268f249a",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
     }
   ],
   "footgun_signoffs": [
     {
+      "declaration": "Arxiv1903_05819.both_split",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Only the literal 1/1000 (nonzero denominator) and the 1/100 inside splitExponent; no variable divisor."
+    },
+    {
+      "declaration": "Arxiv1903_05819.boundary_bound",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Literals 1/1000, 1000/499, 7/5 only; all denominators nonzero constants."
+    },
+    {
+      "declaration": "Arxiv1903_05819.boundary_bound",
+      "kind": "junk_value_api",
+      "details": [
+        "Real.log"
+      ],
+      "justification": "Real.log is applied to the constant 1000/499 > 0, so the log-of-nonpositive junk value cannot occur."
+    },
+    {
+      "declaration": "Arxiv1903_05819.center_bounds",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Literals 3379/2000, 159/400, 1/1000 and 1/e with hypothesis 0 < e, so no division by zero."
+    },
+    {
+      "declaration": "Arxiv1903_05819.center_bounds",
+      "kind": "junk_value_api",
+      "details": [
+        "Real.log"
+      ],
+      "justification": "Real.log(1/e) with 0 < e <= 1/1000 has argument >= 1000; the expression is positive (about 0.748 at e = 1/1000), so neither the log junk value nor ofReal clipping is active."
+    },
+    {
+      "declaration": "Arxiv1903_05819.compressor_data",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Only 1/1000 and the 1/2 inside trainLaw/testLaw/halves; constant nonzero denominators."
+    },
+    {
       "declaration": "Arxiv1903_05819.constraintVal",
       "kind": "junk_value_api",
-      "justification": "The ENNReal iInf over an empty proof type is ⊤. This discards nonmembers of the simplex and would give ⊤ for M = 0. P₁ is an admissible common law in both claims. For fixed Q and Q̃, lower semicontinuity of extended KL on finite simplexes and compactness in S ensure the infimum equals the minimum."
+      "details": [
+        "iInf"
+      ],
+      "justification": "iInf over the empty set is top only if probSimplex M is empty (M = 0). Every compared use has M >= 1 (M = 4, or M forced >= 1 by P1 in probSimplex M), and the infimum is otherwise the paper min (lower semicontinuous KL on a compact simplex)."
     },
     {
       "declaration": "Arxiv1903_05819.fVI",
       "kind": "junk_value_api",
-      "justification": "The ENNReal iInf assigns ⊤ to failed membership or threshold tests and to an empty feasible set. Set Qₖ = Q̃ₖ = P₁Wₖ and S = P₁. Both families are normalized and the common cost is zero, feasible even at λ = 0. ENNReal.ofReal preserves λ ≥ 0. The feasible set projects a compact joint cost sublevel set, so the lower semicontinuous objective attains its infimum, possibly ⊤."
+      "details": [
+        "iInf"
+      ],
+      "justification": "iInf over an empty feasible set would be top, but Q_k = Qt_k = Pt W_k for any Pt in the simplex has constraint value 0 <= ofReal lam, so the feasible set is nonempty whenever M >= 1 and L >= 1 (both forced by the hypotheses of every compared theorem). On C1s class all values are finite since W > 0."
+    },
+    {
+      "declaration": "Arxiv1903_05819.fVI_attains",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Only the literal 1/100; constant nonzero denominator."
+    },
+    {
+      "declaration": "Arxiv1903_05819.feasible_event_mass",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Literals 1/100, 159/400 and division by the constant 2; no variable divisor."
+    },
+    {
+      "declaration": "Arxiv1903_05819.growing_gap",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Only the literal 1/1000 (and 1/2, 1/100 inside the definitions)."
+    },
+    {
+      "declaration": "Arxiv1903_05819.growing_gap",
+      "kind": "junk_value_api",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "justification": "ENNReal.toReal sends top to 0. For B >= 0 the conclusion forces toReal(center) > 0, hence the center value finite; boundary values are bounded by C7 and all values are finite by the compared theorem split_finite (C8). So the cast cannot manufacture the gap."
+    },
+    {
+      "declaration": "Arxiv1903_05819.halves",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Constant 1/2."
     },
     {
       "declaration": "Arxiv1903_05819.kl",
       "kind": "division_operator",
-      "justification": "For HDiv.hDiv at Real, q z ≠ 0 ∧ r z = 0 forces the support guard to fail and kl returns ⊤. In the sum every positive numerator has positive denominator on probability inputs. A zero numerator contributes zero even at 0/0 because Lean real division by zero gives zero and the multiplier is zero."
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Q z / R z with R z = 0: the guard returns top unless Q z = 0, and then the term is 0 * log(0) = 0, the standard 0 log(0/0) = 0 convention. On simplex inputs no junk value reaches the sum."
     },
     {
       "declaration": "Arxiv1903_05819.kl",
       "kind": "junk_value_api",
-      "justification": "Real.log is the natural logarithm on each positive ratio. Real.log 0 = 0 and 0 * log(0 / r) = 0 even for r = 0. Under the support guard, log t ≤ t − 1 at t = r/q yields q log(q/r) ≥ q − r for q > 0. Summing over q > 0 gives at least 1 − ∑_{q>0} r ≥ 0. ENNReal.ofReal on the whole sum therefore loses nothing."
+      "details": [
+        "Real.log"
+      ],
+      "justification": "Real.log of a zero ratio only occurs with Q z = 0 (term multiplied by 0); negative ratios cannot occur on simplex inputs. The only compared theorem where a kl second argument can be off the simplex is C9 (arbitrary real P1, P2, so outDist P_i W_k may be unnormalized but is assumed > 0, so log never sees 0 or a negative ratio); that wider domain is disclosed in the informal claim ledger."
+    },
+    {
+      "declaration": "Arxiv1903_05819.splitExponent",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Constant 1/100 and 1/2 inside trainLaw/testLaw."
+    },
+    {
+      "declaration": "Arxiv1903_05819.split_finite",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Only the literal 1/1000."
+    },
+    {
+      "declaration": "Arxiv1903_05819.testLaw",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Constant 1/2."
+    },
+    {
+      "declaration": "Arxiv1903_05819.trainLaw",
+      "kind": "division_operator",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "justification": "Constant 1/2."
+    },
+    {
+      "declaration": "Arxiv1903_05819.center_bounds",
+      "kind": "nat_truncating_sub",
+      "justification": "False positive. Elaborated statement: ENNReal.ofReal (159 / 400 * Real.log (1 / e) - 2 * (1 - e)) with binder (e : ℝ). Both subtractions are HSub on ℝ: the outer one is the argument of ENNReal.ofReal : ℝ → ENNReal, and 1 - e has e : ℝ. The packet statement shows no ↑ casts, so every literal (159/400, 1, 2) elaborates in ℝ. No ℕ (or ENNReal) truncating subtraction occurs. The ofReal clipping is inert, since the expression is ≈ 0.748 > 0 at e = 1/1000 and grows as e → 0."
+    },
+    {
+      "declaration": "Arxiv1903_05819.kl_event_tilt",
+      "kind": "nat_truncating_sub",
+      "justification": "False positive. Elaborated statement: ENNReal.ofReal (t * ∑ z ∈ E, Q z - (Real.exp t - 1) * ∑ z ∈ E, R z) with (t : ℝ) and Q R : Fin L → ℝ. Both subtractions are on ℝ (Real.exp t - 1 : ℝ, and the outer one is the argument of ofReal : ℝ → ENNReal). The only ℕ is the alphabet size L, which is never subtracted. ofReal clipping of a negative right-hand side only makes the inequality trivially true (0 ≤ kl). That matches the real bound, because kl ≥ 0 on simplex inputs."
+    },
+    {
+      "declaration": "Arxiv1903_05819.testLaw",
+      "kind": "nat_truncating_sub",
+      "justification": "False positive. Type ℝ → Fin 4 → ℝ; value fun (e : ℝ) => ![1 / 2 - e, e, 1 / 2 - e, e]. Each entry has the expected type ℝ, so 1 / 2 - e is a real subtraction with 1/2 = 0.5. No ↑ cast appears in the elaborated value, so it is not (1/2 : ℕ) = 0 cast to ℝ. Corroboration: compressor_data (C3) states 0 < testLaw e x for 0 < e ≤ 1/1000, which would be false if the entry were 0 - e. The backtranslation's push-forward test_e f_0 = (1/2, 1/2-e, e) also agrees with real 1/2."
+    },
+    {
+      "declaration": "Arxiv1903_05819.trainLaw",
+      "kind": "nat_truncating_sub",
+      "justification": "False positive. Type ℝ → Fin 4 → ℝ; value fun (e : ℝ) => ![e, 1 / 2 - e, e, 1 / 2 - e]. The entries are real, so 1 / 2 - e is ℝ subtraction with 1/2 = 0.5, and there is no ℕ cast in the elaborated value. Corroboration: C3 asserts trainLaw e ∈ probSimplex 4 (sum 1) and positivity, which would be false under a truncated ℕ 1/2 = 0. The backtranslation's train_e f_1 = (e, 1/2-e, 1/2) also agrees."
     }
   ],
   "domain_model_checks": [
     {
       "decl": "Arxiv1903_05819.probSimplex",
       "discipline": "info-coding",
-      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (probSimplex).",
+      "canonical_reference": "He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020), Sec. I notation: P(X), set of distributions on a finite set",
       "fidelity": "exact",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
-      "notes": "Nonnegative real coordinates on Fin n sum to one. This implies each entry is at most one and excludes n = 0. Sanity.lean — (1,0) belongs. (1,1) has excess mass."
+      "notes": "Nonnegative entries summing to 1, which is the standard simplex on a finite set. It is empty for n = 0. That only makes hypotheses unsatisfiable, never easier."
     },
     {
       "decl": "Arxiv1903_05819.IsDeterministic",
       "discipline": "info-coding",
-      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (IsDeterministic).",
+      "canonical_reference": "He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020), Sec. II-D: \"a in P([K]) is deterministic if there exists j in [K] such that a_j = 1\"",
       "fidelity": "exact",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
-      "notes": "Some entry equals one. Both allocations separately have simplex membership, forcing all remaining entries to vanish. The indices may differ. Sanity.lean — (1,0) qualifies. (½,½) fails."
+      "notes": "This is verbatim the paper's definition, which the paper states for a in P([K]). The Lean predicate is typed on all real vectors. As a vertex predicate it is meaningful only together with simplex membership. That is ordinary typing (the paper's own domain), not an extra restriction, and every use pairs it with probSimplex membership. (Moved from the former restrictions field: 'meaningful as vertex only together with simplex membership'.)"
     },
     {
       "decl": "Arxiv1903_05819.IsChannel",
       "discipline": "info-coding",
-      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (IsChannel).",
+      "canonical_reference": "He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020), Sec. I: P(Y|X), conditional distributions (row-stochastic matrices)",
       "fidelity": "exact",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
-      "notes": "Every input row lies in the output simplex. Mixed rows are allowed, with no column normalization or dimension cap. Sanity.lean — Binary identity qualifies. The zero matrix fails."
+      "notes": "Row-stochastic matrix, the standard DMC."
     },
     {
       "decl": "Arxiv1903_05819.InVI",
       "discipline": "info-coding",
-      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (InVI).",
+      "canonical_reference": "He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020), Sec. II-E1: V_I, stochastic matrices whose rows contain a permutation of the rows of I_L",
       "fidelity": "exact",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
-      "notes": "A stochastic row with a unit entry is a point mass. Covering every output thus selects distinct rows forming a permuted identity. Extra rows are unrestricted beyond stochasticity. Sanity.lean — Identity covers both outputs. Uniform binary rows miss both unit entries."
+      "notes": "For row-stochastic V, V x z = 1 forces row x = e_z. So 'for every z some row equals e_z' is exactly 'the rows contain a permutation of the rows of I_L'. It matches the paper's finite-M restatement V(z|x_z) = 1, and it forces M >= L."
     },
     {
       "decl": "Arxiv1903_05819.outDist",
       "discipline": "info-coding",
-      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (outDist).",
+      "canonical_reference": "He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020), Sec. I notation: PV marginal",
       "fidelity": "exact",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
-      "notes": "The marginal at z sums P(x) W(x,z) over x. It is nonnegative and summing over z gives the input mass by row normalization. Sanity.lean — Identity sends (1,0) to mass one at 0. Mass at 1 differs from one."
+      "notes": "A plain vector-matrix product. It is the push-forward law PW when P is a distribution and W a channel. That is the intended domain, so it is ordinary typing, not a restriction. Every use has P a distribution except C9, where the informal claim ledger discloses arbitrary real P1, P2 with only positivity of the induced vectors assumed. (Moved from the former restrictions field: 'push-forward law only when P is a distribution'.)"
     },
     {
       "decl": "Arxiv1903_05819.kl",
       "discipline": "info-coding",
-      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (kl).",
+      "canonical_reference": "Cover and Thomas, Elements of Information Theory, relative entropy (natural log); He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020) D(.||.)",
       "fidelity": "exact",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
-      "notes": "The support guard and natural log implement extended relative entropy on probability vectors. Conversion follows the full real sum, preserving negative summands. Sanity.lean — Self-divergence of (1,0) is zero. Opposite point masses give ⊤, hence nonzero."
+      "notes": "On simplex inputs, the absolute-continuity guard plus 0 log 0 = 0 gives the standard D(Q||R) in [0, inf] with natural log. ofReal never clips there, since D >= 0. Off the simplex (a junk-value regime outside the intended domain) there is no normalization check, log of a negative ratio is log|.|, and negative sums clip to 0. (Moved from the former restrictions field: 'equals D(Q||R) only for Q, R probability vectors'.) The log base does not affect where the maximizer lies, and the C1/C2 refutations quantify over all lambda. The specific constants in C6, C7 and C11 are natural-log, as the informal claim ledger states."
     },
     {
       "decl": "Arxiv1903_05819.weightedDiv",
       "discipline": "info-coding",
-      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (weightedDiv).",
+      "canonical_reference": "He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020), Eqn. (25) objective: sum_k a_k D(Q_k||P2 W_k) + alpha b_k D(Qt_k||P1 W_k)",
       "fidelity": "exact",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
-      "notes": "For each k the test term uses Qₖ against PWₖ with weight aₖ and training uses Q̃ₖ against P′Wₖ with weight αbₖ. Both weights are nonnegative. ENNReal gives 0 * ⊤ = 0 for an unused term. Sanity.lean — Singleton self-cost is zero. Positive weights on opposite masses through identity give ⊤."
+      "notes": "This is the Eqn. (25) objective. Weights enter through ENNReal.ofReal, so negative weights would clip to 0. That is a junk convention outside the intended domain (a, b in the simplex, alpha >= 0), where no clipping occurs. (Moved from the former restrictions field: 'negative weights clipped to 0 via ofReal'.) 0 * top = 0 is the standard convention for an unused channel."
     },
     {
       "decl": "Arxiv1903_05819.constraintVal",
       "discipline": "info-coding",
-      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (constraintVal).",
+      "canonical_reference": "He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020), Eqn. (25): Q_{lambda,V_I} constraint min_{P~ in P(X)} sum_k a_k D(Q_k||P~W_k) + alpha b_k D(Qt_k||P~W_k)",
       "fidelity": "exact",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
-      "notes": "A single law S ranges over the entire input simplex. Both reference arguments equal S for every k before taking the infimum. Sanity.lean — Singleton common cost is zero. A constant first-output channel cannot match the opposite mass, giving ⊤."
+      "notes": "The Lean definition is an infimum, while the paper writes min. KL is lower semicontinuous in Pt and the simplex is compact, so the infimum is attained and equals the paper's min, and 'inf <= lam' iff 'min <= lam'. This is a representation choice, not a domain restriction. (Moved from the former restrictions field: 'infimum rather than min'.) The value is top for M = 0 (empty simplex); every compared use has M >= 1."
     },
     {
       "decl": "Arxiv1903_05819.fVI",
       "discipline": "info-coding",
-      "canonical_reference": "He, Zhou, and Tan, Distributed Detection with Empirically Observed Statistics, arXiv:1903.05819v3, Eq. (25) and Sec. II-E1, Conjecture 5, as recorded in the informal claim ledger (fVI).",
+      "canonical_reference": "He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020), Eqn. (25): f_alpha(a, b, lambda) under V in V_I",
       "fidelity": "exact",
       "restrictions": [],
       "stated_in": [],
       "restriction_excerpts": [],
-      "notes": "Both families range over all output laws by channel, subject to constraintVal ≤ λ. The objective uses P₂ for Q and P₁ for Q̃. InVI makes every output law realizable through V, so Eq. (25) needs no V argument. Sanity.lean — At λ = 0 the singleton case gives zero. At λ = 0 binary identity with opposite inputs gives ⊤ despite feasible pairs."
+      "notes": "I checked the argument order against Eqn. (25) and the Sec. II-A model. Under H2, X^n ~ P2 and Y1 ~ P1, so the test terms are measured against P2 W_k and the Y1 terms against P1 W_k, and weightedDiv ... P2 P1 matches. The feasible set is nonempty (Q = Qt = Pt W gives constraint value 0), so top arises only when the paper's min is also +inf. V does not occur, exactly as in Eqn. (25). The definition places no constraint on P1, P2, a or b, which is ordinary typing; the compared theorems supply the simplex hypotheses. An infimum over an empty set would be top (only when L = 0 with K > 0, or M = 0), which is a junk convention outside the intended domain. lam < 0 clips to the threshold 0, which is outside R+. (Moved from the former restrictions field: 'P1, P2, a, b not constrained by the definition' and 'infimum over possibly empty set is top'.)"
+    },
+    {
+      "decl": "Arxiv1903_05819.compressors",
+      "discipline": "info-coding",
+      "canonical_reference": "Deterministic quantizers (Tsitsiklis-style local decision rules), He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020) Fig. 6(b)",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "f0 = (0,0,1,2) and f1 = (0,1,2,2), both onto Fin 3. This matches the informal claim ledger: 'send inputs 0,1,2,3 to 0,0,1,2 and 0,1,2,2'."
+    },
+    {
+      "decl": "Arxiv1903_05819.trainLaw",
+      "discipline": "info-coding",
+      "canonical_reference": "The informal claim ledger four-letter family P1 = (eps, h, eps, h), h = 1/2 - eps",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "(e, 1/2-e, e, 1/2-e) with real 1/2 (see the nat_truncating_sub sign-off). It is a probability vector exactly when 0 <= e <= 1/2. That is the intended parameter range of the family, not an extra restriction. Every theorem using it assumes 0 < e <= 1/1000, and C3 proves membership and positivity there. (Moved from the former restrictions field: 'probability law only for 0 <= e <= 1/2'.)"
+    },
+    {
+      "decl": "Arxiv1903_05819.testLaw",
+      "discipline": "info-coding",
+      "canonical_reference": "The informal claim ledger four-letter family P2 = (h, eps, h, eps)",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "(1/2-e, e, 1/2-e, e) with real 1/2 (see the nat_truncating_sub sign-off). Otherwise the same as trainLaw: it is a probability law exactly for 0 <= e <= 1/2, and the theorems use 0 < e <= 1/1000. (Moved from the former restrictions field: 'probability law only for 0 <= e <= 1/2'.)"
+    },
+    {
+      "decl": "Arxiv1903_05819.halves",
+      "discipline": "info-coding",
+      "canonical_reference": "The informal claim ledger: the center uses (1/2, 1/2) on both sequences",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "The constant (1/2, 1/2)."
+    },
+    {
+      "decl": "Arxiv1903_05819.splitExponent",
+      "discipline": "info-coding",
+      "canonical_reference": "He, Zhou, Tan, arXiv:1903.05819v3 (IEEE TIT 66(7), 2020) Eqn. (25) at K = 2, M = 4, L = 3, alpha = 1, lambda = 1/100 (Fig. 5(b) parameters)",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "Eqn. (25) at K = 2, M = 4, L = 3, alpha = 1 and lambda = 1/100, with P1 = trainLaw (the Y1 training law) and P2 = testLaw, consistent with the informal claim ledger naming. The compressors play the role of W, and V = compressors 0 is in V_I by C3. The informal claim ledger says the instance uses the Fig. 5(b) alpha and lambda 'with different data'. The fixed parameters are the specified instance, not a restriction on the concept. The definition accepts every real e and every real a, b, which is ordinary typing. (Moved from the former restrictions field: 'defined for every real e and real a, b'.)"
     }
   ]
 }

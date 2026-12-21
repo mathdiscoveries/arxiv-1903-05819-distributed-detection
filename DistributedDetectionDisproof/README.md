@@ -1,9 +1,7 @@
-# `DistributedDetectionDisproof` Module Overview
+# DistributedDetectionDisproof
 
-- `Defs.lean` — all 9 pure term-mode specification definitions (`probSimplex`, `IsDeterministic`, `IsChannel`, `InVI`, `outDist`, `kl`, `weightedDiv`, `constraintVal`, `fVI`) matching `Challenge.lean` verbatim (Eqn. (25) of `arXiv:1903.05819v3`).
-- `Disproof.lean` — strictly positive interior counterexample at `K = 2`, `M = L = 3`, `α = 1`, `λ = 1/64`, `V = I_3`, `ε = exp(-260)`, proving `not_conjecture_5_strictly_positive` and `not_conjecture_5`.
-- `Verify.lean` — axiom audit printing `#print axioms` for both public proved theorems.
-- `Sanity.lean` — 18 affirmative and negative definition calibration tests covering all 9 specification definitions.
-- `BARRIERS.md` — records zero external Lean barriers.
+The specification has 14 definitions in Defs.lean. Disproof.lean proves the two stochastic counterexample statements. Witness.lean gives the deterministic maps and the sources. Boundary.lean and Center.lean compare every edge with the half split. Blend.lean and Attainment.lean prove existence of a maximizer even when some weights vanish. Splitting.lean combines the estimates and proves the uniform divergence of the gap.
+
+Verify.lean prints axiom dependencies for 25 declarations, including all 11 of 11 compared results. Sanity.lean tests the definitions and supplies nonvacuity witnesses. The comparison declarations are listed in comparator.json.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.

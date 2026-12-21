@@ -7,10 +7,6 @@ module
 
 public import DistributedDetectionDisproof.Defs
 public import DistributedDetectionDisproof.Disproof
+public import DistributedDetectionDisproof.Splitting
 
-/-!
-# Root Library Barrel for `DistributedDetectionDisproof`
-
-Re-exports the specification definitions (`Defs.lean`) and pure-kernel refutation proofs
-(`Disproof.lean`) disproving Conjecture 5 of He, Zhou, and Tan (`arXiv:1903.05819v3`).
--/
+/-! # Distributed detection with stochastic channels and deterministic compressors -/

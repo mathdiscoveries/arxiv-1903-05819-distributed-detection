@@ -55,7 +55,7 @@ private lemma identity_in_VI (L : ℕ) :
   · split_ifs <;> norm_num
   · simp
 
-private lemma kl_self {L : ℕ} (Q : Fin L → ℝ) : kl Q Q = 0 := by
+lemma kl_self {L : ℕ} (Q : Fin L → ℝ) : kl Q Q = 0 := by
   unfold kl
   rw [if_pos (fun _ h => h)]
   have hsum : ∑ z, Q z * Real.log (Q z / Q z) = 0 := by
@@ -401,7 +401,7 @@ private lemma det_eq_e0_or_e1_p {v : Fin 2 → ℝ}
     · simp [e1_2p]; linarith
     · simpa [e1_2p] using hj1
 
-private lemma fVI_le_of_feasible_p {K M L : ℕ} {α lam : ℝ}
+lemma fVI_le_of_feasible_p {K M L : ℕ} {α lam : ℝ}
     {P1 P2 : Fin M → ℝ} {W : Fin K → Fin M → Fin L → ℝ} {a b : Fin K → ℝ}
     (Q Qt : Fin K → Fin L → ℝ)
     (hQ : ∀ k, Q k ∈ probSimplex L) (hQt : ∀ k, Qt k ∈ probSimplex L)
