@@ -10,6 +10,8 @@ All 11 of 11 declarations in [comparator.json](comparator.json) have pure-kernel
 - C3 through C8 give the four-letter data and the estimates for every positive ε at most 1/1000. Each omitted row leaves one input whose point mass has low cost on every active row.
 - C9 proves attainment. C10 excludes every boundary point. C11 proves that the advantage of the equal split over the boundary grows without bound as ε tends to zero.
 
+The label `Arxiv1903_05819.conjecture_5` in the docstrings of `not_conjecture_5` in [Challenge.lean](Challenge.lean) and [Disproof.lean](DistributedDetectionDisproof/Disproof.lean) is the original problem identifier. It names Conjecture 5 of He, Zhou and Tan (`arXiv:1903.05819v3`, Sec. II-E1) as declared in the target problem statement `target.lean` (SHA-256 `f212ac64b65e2c7a147f7c3c55964b38317a6290127dd6016d0f61cb6f63eac3`). This package does not declare or assume it. The proposition of Conjecture 5 is written out inline under the negation in `not_conjecture_5`, so no statement here depends on that declaration.
+
 The [axiom audit](DistributedDetectionDisproof/Verify.lean) covers 25 declarations using only the standard axioms. [Sanity.lean](DistributedDetectionDisproof/Sanity.lean) checks 28 examples and counterexamples across 14 definitions. The numerical grid in the paper illustrates the separate stochastic example and provides no proof of optimality.
 
 ## Build & Verification
