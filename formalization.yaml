@@ -175,7 +175,7 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author handled problem selection, workflow operation, and release curation without manually authoring or refereeing the proofs; AI systems handled counterexample discovery, Lean 4 formalization, and automated statement-fidelity checking documented in DistributedDetectionDisproof/fidelity.json, while the Lean 4.35.0 kernel (via lake build and DistributedDetectionDisproof/Verify.lean) performed mechanical proof checking (with Palomar Comparator verification running after submission). Raw prompt and session transcripts are unrecorded in this archive. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Eq. (25) is written with infima over finite-dimensional probability simplexes. The paper explains why these give the stated minima. The strictly positive stochastic example refutes existence of a deterministic maximizing pair. The four-letter family uses deterministic maps with zeros and excludes even a single unsplit sequence. The equal split is a competitor. Its optimality is open."
+  divergences: "Eq. (25) is written with infima over finite-dimensional probability simplexes. The paper explains why these give the stated minima. The strictly positive stochastic example refutes existence of a deterministic maximizing pair. The four-letter family uses deterministic maps with zeros and excludes even a single unsplit sequence. The equal split is a competitor."
 
 review:
   status: agent-reviewed
