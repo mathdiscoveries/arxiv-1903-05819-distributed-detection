@@ -1,4 +1,4 @@
-# When Both Sequences Must Split in Distributed Detection
+# Both sequences must split in distributed detection
 
 For the simplified exponent of He, Zhou and Tan, two deterministic maps force *every* maximizing pair to use both channels for both the test sequence and the first training sequence. The second training sequence uses the first map throughout. A separate instance has strictly positive stochastic local channels.
 
