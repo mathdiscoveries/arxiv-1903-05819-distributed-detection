@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 Pure term-mode specification definitions matching `Challenge.lean` verbatim:
 `probSimplex`, `IsDeterministic`, `IsChannel`, `InVI`, `outDist`, `kl`, `weightedDiv`,
-`constraintVal`, and `fVI`.
+`constraintVal`, `fVI`, `compressors`, `trainLaw`, `testLaw`, `halves`, and `splitExponent`.
 -/
 
 @[expose] public section

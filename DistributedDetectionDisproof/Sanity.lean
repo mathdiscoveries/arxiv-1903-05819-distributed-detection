@@ -31,8 +31,8 @@ open scoped BigOperators
 
 /-! ## 1. Hypothesis-Satisfiability Witnesses -/
 
--- Both compared theorems in `Challenge.lean` (`not_conjecture_5_strictly_positive` and
--- `not_conjecture_5`) have zero outer binders.
+-- Two of the 11 compared theorems in `Challenge.lean` (`not_conjecture_5_strictly_positive` and
+-- `not_conjecture_5`) have zero outer binders; inhabitation witnesses for the remaining 9 appear below.
 
 /-! ## 2. Affirmative and Negative Definition Calibration Tests -/
 

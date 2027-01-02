@@ -3,7 +3,7 @@
   "discipline": "info-coding",
   "spec_module": "Challenge",
   "target": "DistributedDetectionDisproof",
-  "sources_sha256": "c8ac3ca89a7341224de937483053aa0a5135607487e30f0178f8fbba3f02e73b",
+  "sources_sha256": "6142c8a59df0487a7372740a55802091a988a9e1a94d0493ab8a8468c2d729de",
   "claims": [
     {
       "claim_id": "C1",
@@ -455,5 +455,6 @@
       "restriction_excerpts": [],
       "notes": "Eqn. (25) at K = 2, M = 4, L = 3, alpha = 1 and lambda = 1/100, with P1 = trainLaw (the Y1 training law) and P2 = testLaw, consistent with the informal claim ledger naming. The compressors play the role of W, and V = compressors 0 is in V_I by C3. The informal claim ledger says the instance uses the Fig. 5(b) alpha and lambda 'with different data'. The fixed parameters are the specified instance, not a restriction on the concept. The definition accepts every real e and every real a, b, which is ordinary typing. (Moved from the former restrictions field: 'defined for every real e and real a, b'.)"
     }
-  ]
+  ],
+  "shipped_source_files": 11
 }

@@ -38,11 +38,6 @@
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "10.1109/tit.2020.2973093",
-      "relation": "references",
-      "scheme": "doi"
-    },
-    {
       "identifier": "10.1007/BF02551407",
       "relation": "references",
       "scheme": "doi"
@@ -76,6 +71,26 @@
       "identifier": "10.1109/tit.2022.3151719",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2201.09200",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2407.02816",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2506.03976",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.10455",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ]
 }

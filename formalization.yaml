@@ -33,17 +33,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/1903.05819"
     relationship: background
-    note: "Open-access preprint arXiv:1903.05819v3 (10 Feb 2020), read in full; Eqn. (25) defines the optimal type-II error exponent f_alpha(a, b, lambda) under V in V_I, and Conjecture 5 (Sec. II-E1, p. 6; echoed in Sec. IV) is refuted here."
-  - title: "Distributed Detection with Empirically Observed Statistics (IEEE TIT 2020 version of record)"
-    authors:
-      - "Haiyun He"
-      - "Lin Zhou"
-      - "Vincent Y. F. Tan"
-    id: "doi:10.1109/tit.2020.2973093"
-    type: paper
-    location: "https://doi.org/10.1109/tit.2020.2973093"
-    relationship: background
-    note: "Published journal version in IEEE Trans. Inform. Theory 66(7) (2020), 4349-4367 (Zbl 1446.94034); Conjecture 5 (p. 4354), Eqn. (25) (p. 4354), V_I, Eqns. (6)-(8), (15)-(16), and Sec. IV verified verbatim against arXiv:1903.05819v3 (proofs/appendices not compared line by line)."
+    note: "Open-access preprint arXiv:1903.05819v3 (10 Feb 2020), read in full; published in IEEE Trans. Inform. Theory 66(7) (2020), 4349-4367, doi:10.1109/tit.2020.2973093, Zbl 1446.94034 (Conjecture 5 p. 4354, Eqn. (25) p. 4354, V_I, Eqns. (6)-(8), (15)-(16), and Sec. IV verified verbatim against arXiv:1903.05819v3; proofs/appendices not compared line by line). Eqn. (25) defines the optimal type-II error exponent f_alpha(a, b, lambda) under V in V_I, and Conjecture 5 (Sec. II-E1, p. 6; echoed in Sec. IV) is refuted here."
   - title: "Decentralized detection by a large number of sensors"
     authors:
       - "John N. Tsitsiklis"

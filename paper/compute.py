@@ -4,7 +4,8 @@ Part 1 checks, in rational arithmetic, the matrix identities, polynomial
 output-law bounds (including the elementary upper bound D(P_1 W_0 || P_2 W_0)
 <= (1/2) log(1 / (2 eps))), and constants used in the written proof. Part 2
 evaluates the simplified exponent at moderate values of eps, alpha, and lambda:
-exact zero is returned on the three analytically vanishing corners, and
+exact zero is returned on the analytically vanishing edges a_0 = 0 or b_0 = 0
+(which include the three vanishing corners), and
 otherwise a feasible upper bound is paired with a floating-point Lagrangian
 dual lower estimate (not a rigorous outward-rounded certificate). Part 2 uses
 binary64 arithmetic, and no theorem in the manuscript depends on it.
@@ -284,9 +285,9 @@ class Exponent:
     def bracket(self, a0: float, b0: float) -> tuple:
         """Return ordered (lower, upper) bounds on the exponent at (a0, b0).
 
-        Returns exact (0.0, 0.0) on the three analytically vanishing corners;
-        otherwise combines a feasible upper bound with a floating-point
-        Lagrangian dual lower estimate (not an outward-rounded certificate).
+        Returns exact (0.0, 0.0) on the analytically vanishing edges a_0 = 0 or b_0 = 0
+        (which include the three vanishing corners); otherwise combines a feasible upper
+        bound with a floating-point Lagrangian dual lower estimate (not an outward-rounded certificate).
         """
         if self.analytic_zero_pair(a0, b0):
             return 0.0, 0.0
